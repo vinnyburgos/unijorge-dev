@@ -1,0 +1,83 @@
+TIPO_INGRESSO_CODIGO;TIPO_INGRESSO_DESCRICAO;UNIDADE;NOME_UNIDADE;UNIDADE_FISICA;NOME_UNIDADE_FISICA;CURSO;NOME_CURSO;TURNO;DESCRICAO_TURNO;OFERTA_DE_CURSO
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420001;Ciências Contábeis;N;NOTURNO;586377
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420002;Direito;M;MATUTINO;586378
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420002;Direito;N;NOTURNO;586379
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420003;Relações Internacionais;M;MATUTINO;586380
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420004;Engenharia de Produção;M;MATUTINO;586381
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420004;Engenharia de Produção;N;NOTURNO;586382
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420005;Design;M;MATUTINO;586383
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420006;Jornalismo;M;MATUTINO;586384
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420007;Publicidade e Propaganda;M;MATUTINO;586385
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420010;Fisioterapia;M;MATUTINO;586386
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420010;Fisioterapia;N;NOTURNO;586387
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420011;Enfermagem;M;MATUTINO;586388
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420011;Enfermagem;N;NOTURNO;586389
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420013;Nutrição;M;MATUTINO;586390
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420014;Fonoaudiologia;M;MATUTINO;586391
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420017;Psicologia;M;MATUTINO;586392
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420017;Psicologia;N;NOTURNO;586393
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420018;Administração;M;MATUTINO;586394
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420018;Administração;N;NOTURNO;586395
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420019;Pedagogia;N;NOTURNO;586396
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420024;Engenharia Elétrica;M;MATUTINO;586397
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420024;Engenharia Elétrica;N;NOTURNO;586398
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420025;Arquitetura e Urbanismo;M;MATUTINO;586399
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420026;Educação Física;M;MATUTINO;586400
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420026;Educação Física;N;NOTURNO;586401
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420027;Engenharia Civil;M;MATUTINO;586402
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420027;Engenharia Civil;N;NOTURNO;586403
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420028;Engenharia Mecânica;M;MATUTINO;586404
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420028;Engenharia Mecânica;N;NOTURNO;586405
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420029;Engenharia de Computação;M;MATUTINO;586406
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420029;Engenharia de Computação;N;NOTURNO;586407
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420032;Biomedicina;M;MATUTINO;586408
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420032;Biomedicina;N;NOTURNO;586409
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420033;Cinema e Audiovisual;M;MATUTINO;586410
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420034;Ciência da Computação;M;MATUTINO;586411
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420037;Medicina Veterinária;M;MATUTINO;586412
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420037;Medicina Veterinária;N;NOTURNO;586413
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420038;Odontologia;M;MATUTINO;586414
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420038;Odontologia;N;NOTURNO;586415
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420001;Ciências Contábeis;N;NOTURNO;586455
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420002;Direito;M;MATUTINO;586456
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420002;Direito;N;NOTURNO;586457
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420003;Relações Internacionais;M;MATUTINO;586458
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420004;Engenharia de Produção;M;MATUTINO;586459
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420004;Engenharia de Produção;N;NOTURNO;586460
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420005;Design;M;MATUTINO;586461
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420006;Jornalismo;M;MATUTINO;586462
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420007;Publicidade e Propaganda;M;MATUTINO;586463
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420010;Fisioterapia;M;MATUTINO;586464
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420010;Fisioterapia;N;NOTURNO;586465
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420011;Enfermagem;M;MATUTINO;586466
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420011;Enfermagem;N;NOTURNO;586467
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420013;Nutrição;M;MATUTINO;586468
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420014;Fonoaudiologia;M;MATUTINO;586469
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420017;Psicologia;M;MATUTINO;586470
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420017;Psicologia;N;NOTURNO;586471
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420018;Administração;M;MATUTINO;586472
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420018;Administração;N;NOTURNO;586473
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420019;Pedagogia;N;NOTURNO;586474
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420024;Engenharia Elétrica;M;MATUTINO;586475
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420024;Engenharia Elétrica;N;NOTURNO;586476
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420025;Arquitetura e Urbanismo;M;MATUTINO;586477
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420026;Educação Física;M;MATUTINO;586478
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420026;Educação Física;N;NOTURNO;586479
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420027;Engenharia Civil;M;MATUTINO;586480
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420027;Engenharia Civil;N;NOTURNO;586481
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420028;Engenharia Mecânica;M;MATUTINO;586482
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420028;Engenharia Mecânica;N;NOTURNO;586483
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420029;Engenharia de Computação;M;MATUTINO;586484
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420029;Engenharia de Computação;N;NOTURNO;586485
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420032;Biomedicina;M;MATUTINO;586486
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420032;Biomedicina;N;NOTURNO;586487
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420033;Cinema e Audiovisual;M;MATUTINO;586488
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420034;Ciência da Computação;M;MATUTINO;586489
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420037;Medicina Veterinária;M;MATUTINO;586490
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420037;Medicina Veterinária;N;NOTURNO;586491
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420038;Odontologia;M;MATUTINO;586492
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420038;Odontologia;N;NOTURNO;586493
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420022;Engenharia Ambiental e Sanitária;M;MATUTINO;602815
+Transferencia;Transferência Externa;42;Graduação Presencial;20001;UNIDADE PARALELA;420022;Engenharia Ambiental e Sanitária;N;NOTURNO;602816
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420022;Engenharia Ambiental e Sanitária;M;MATUTINO;602817
+Reingresso;Reingresso;42;Graduação Presencial;20001;UNIDADE PARALELA;420022;Engenharia Ambiental e Sanitária;N;NOTURNO;602818

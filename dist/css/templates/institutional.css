@@ -1,0 +1,149 @@
+.page--institutional-v2 {
+    --uj-institutional-blue: #014c84;
+    --uj-institutional-blue-dark: #003d6b;
+    --uj-institutional-cyan: #29bfcb;
+    --uj-institutional-cream: #ffe5c5;
+    --uj-institutional-light: #f4f6f7;
+    --uj-institutional-white: #ffffff;
+    --uj-institutional-text: #20384a;
+    --uj-institutional-muted: #657784;
+    --uj-institutional-border: rgba(1, 76, 132, 0.18);
+    --uj-institutional-container: 1240px;
+    --uj-institutional-gutter: 32px;
+    --uj-institutional-section-space: clamp(52px, 5.5vw, 76px);
+    color: var(--uj-institutional-text);
+    background: var(--uj-institutional-white);
+}
+
+.page--institutional-v2 *,
+.page--institutional-v2 *::before,
+.page--institutional-v2 *::after {
+    box-sizing: border-box;
+}
+
+.page--institutional-v2 .institutional-container {
+    width: min(calc(100% - (var(--uj-institutional-gutter) * 2)), var(--uj-institutional-container));
+    margin-inline: auto;
+}
+
+.page--institutional-v2 .institutional-section {
+    padding-block: var(--uj-institutional-section-space);
+}
+
+.page--institutional-v2 .institutional-section--light {
+    background: var(--uj-institutional-white);
+    color: var(--uj-institutional-text);
+}
+
+.page--institutional-v2 .institutional-section--brand {
+    background: var(--uj-institutional-blue);
+    color: var(--uj-institutional-white);
+}
+
+.page--institutional-v2 .institutional-section__title,
+.page--institutional-v2 .institutional-page-header__title {
+    margin: 0 0 26px;
+    font-family: "bebas-neue-by-fontfabric", sans-serif;
+    font-size: clamp(36px, 3.5vw, 50px);
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--uj-institutional-blue);
+    text-align: center;
+}
+
+.page--institutional-v2 .institutional-section--brand .institutional-section__title {
+    color: var(--uj-institutional-white);
+}
+
+.page--institutional-v2 .institutional-section__title--center {
+    text-align: center;
+}
+
+.page--institutional-v2 .institutional-prose {
+    max-width: 1080px;
+}
+
+.page--institutional-v2 .institutional-prose p,
+.page--institutional-v2 .institutional-prose li,
+.page--institutional-v2 .institutional-media-text__text,
+.page--institutional-v2 .institutional-accordion__content,
+.page--institutional-v2 .institutional-principles__content {
+    font-family: Neutro, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.62;
+}
+
+.page--institutional-v2 .institutional-prose p + p,
+.page--institutional-v2 .institutional-media-text__text p + p {
+    margin-top: 15px;
+}
+
+.page--institutional-v2 .institutional-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--uj-institutional-white);
+    color: var(--uj-institutional-blue);
+    font-family: Neutro, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .18s ease, background-color .18s ease, color .18s ease;
+}
+
+.page--institutional-v2 .institutional-button:hover,
+.page--institutional-v2 .institutional-button:focus-visible {
+    background: var(--uj-institutional-cyan);
+    color: var(--uj-institutional-blue-dark);
+    transform: translateY(-1px);
+}
+
+.page--institutional-v2 .institutional-inline-link {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.page--institutional-v2 .institutional-page-header {
+    padding: 48px 0 0;
+    background: var(--uj-institutional-white);
+}
+
+.page--institutional-v2 .institutional-page-header__title {
+    margin-bottom: 0;
+}
+
+.page--institutional-v2 .institutional-visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+@media (max-width: 899px) {
+    .page--institutional-v2 {
+        --uj-institutional-gutter: 18px;
+        --uj-institutional-section-space: 42px;
+    }
+
+    .page--institutional-v2 .institutional-section__title,
+    .page--institutional-v2 .institutional-page-header__title {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    .page--institutional-v2 .institutional-page-header {
+        padding-top: 34px;
+    }
+}

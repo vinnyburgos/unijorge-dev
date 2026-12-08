@@ -1,0 +1,627 @@
+[
+    {
+        "key": "group_60ccc61f1f1f4",
+        "title": "Campos Página Rematrícula",
+        "fields": [
+            {
+                "key": "field_60ccc6349a6fa",
+                "label": "Banner",
+                "name": "banner",
+                "type": "group",
+                "instructions": "Os campos referentes ao banner",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60ccc64c9a6fb",
+                        "label": "Banner Desktop",
+                        "name": "banner_desktop",
+                        "type": "image",
+                        "instructions": "Insira a imagem para dispositivos desktops",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    },
+                    {
+                        "key": "field_60ccc6649a6fc",
+                        "label": "Banner Mobile",
+                        "name": "banner_mobile",
+                        "type": "image",
+                        "instructions": "Insira a imagem para dispositivos mobile\/smartphones",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60ccc785488f6",
+                "label": "Introdução",
+                "name": "introducao",
+                "type": "group",
+                "instructions": "Os campos referentes a introdução da página",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60ccc79c488f7",
+                        "label": "Título Intro",
+                        "name": "titulo_intro",
+                        "type": "text",
+                        "instructions": "Insira o título da introdução",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60ccc7b3488f8",
+                        "label": "Descrição Intro",
+                        "name": "descricao_intro",
+                        "type": "text",
+                        "instructions": "Insira a descrição da introdução",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cce875608c6",
+                "label": "Graduação Presencial",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cce889608c7",
+                "label": "Graduação Presencial",
+                "name": "graduacao_presencial",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cce902608c8",
+                        "label": "Parágrafo",
+                        "name": "paragrafo",
+                        "type": "textarea",
+                        "instructions": "Insira os parágrafos acima das imagens de passo a passo de veteranos",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "maxlength": "",
+                        "rows": "",
+                        "new_lines": "br"
+                    },
+                    {
+                        "key": "field_60cce936608c9",
+                        "label": "Lista imagens passos",
+                        "name": "lista_imagens_passos",
+                        "type": "repeater",
+                        "instructions": "Campos referentes as imagens e textos de passo a passo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60cce974608ca",
+                                "label": "Imagem passos",
+                                "name": "imagem_passos",
+                                "type": "image",
+                                "instructions": "Insira a imagem de passo a passo para rematrícula de veteranos",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "medium",
+                                "library": "all",
+                                "min_width": "",
+                                "min_height": "",
+                                "min_size": "",
+                                "max_width": "",
+                                "max_height": "",
+                                "max_size": "",
+                                "mime_types": ""
+                            },
+                            {
+                                "key": "field_60cce98f608cb",
+                                "label": "Texto descrição imagem",
+                                "name": "texto_descricao_imagem",
+                                "type": "text",
+                                "instructions": "Insira o texto de descrição da imagem do passo a passo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_60ccf926651eb",
+                        "label": "Lista de passos",
+                        "name": "lista_de_passos",
+                        "type": "repeater",
+                        "instructions": "Lista do passo a passo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60ccf953651ec",
+                                "label": "Título do passo",
+                                "name": "titulo_do_passo",
+                                "type": "text",
+                                "instructions": "Insira o título do passo a ser explicado",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60ccf981651ed",
+                                "label": "Descrição do passo",
+                                "name": "descricao_do_passo",
+                                "type": "textarea",
+                                "instructions": "Insira a descrição do passo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "maxlength": "",
+                                "rows": "",
+                                "new_lines": "br"
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_60ccf9c3651ee",
+                        "label": "Texto Informação",
+                        "name": "texto_informacao",
+                        "type": "wysiwyg",
+                        "instructions": "Insira o texto de informação",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "tabs": "all",
+                        "toolbar": "full",
+                        "media_upload": 1,
+                        "delay": 0
+                    },
+                    {
+                        "key": "field_60ccf9ed651ef",
+                        "label": "Texto Informação Destaque",
+                        "name": "texto_informacao_destaque",
+                        "type": "wysiwyg",
+                        "instructions": "Insira o texto de informação que terá o destaque",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "tabs": "all",
+                        "toolbar": "full",
+                        "media_upload": 1,
+                        "delay": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_60ced48286208",
+                "label": "Graduação EAD",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60ced4cb8620a",
+                "label": "Graduação EAD",
+                "name": "graduacao_ead",
+                "type": "group",
+                "instructions": "Os campos referentes a graduação ead",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60ced4f08620b",
+                        "label": "Parágrafo",
+                        "name": "paragrafo",
+                        "type": "textarea",
+                        "instructions": "Insira os parágrafos acima das imagens de passo a passo de veteranos",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "maxlength": "",
+                        "rows": "",
+                        "new_lines": "br"
+                    },
+                    {
+                        "key": "field_60ced51c8620c",
+                        "label": "Lista imagens passos",
+                        "name": "lista_imagens_passos",
+                        "type": "repeater",
+                        "instructions": "Campos referentes as imagens e textos de passo a passo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60ced51c8620d",
+                                "label": "Imagem passos",
+                                "name": "imagem_passos",
+                                "type": "image",
+                                "instructions": "Insira a imagem de passo a passo para rematrícula de veteranos",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "medium",
+                                "library": "all",
+                                "min_width": "",
+                                "min_height": "",
+                                "min_size": "",
+                                "max_width": "",
+                                "max_height": "",
+                                "max_size": "",
+                                "mime_types": ""
+                            },
+                            {
+                                "key": "field_60ced51c8620e",
+                                "label": "Texto descrição imagem",
+                                "name": "texto_descricao_imagem",
+                                "type": "text",
+                                "instructions": "Insira o texto de descrição da imagem do passo a passo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_60ced54b8620f",
+                        "label": "Lista de passos",
+                        "name": "lista_de_passos",
+                        "type": "repeater",
+                        "instructions": "Lista do passo a passo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60ced54b86210",
+                                "label": "Título do passo",
+                                "name": "titulo_do_passo",
+                                "type": "text",
+                                "instructions": "Insira o título do passo a ser explicado",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60ced54b86211",
+                                "label": "Descrição do passo",
+                                "name": "descricao_do_passo",
+                                "type": "wysiwyg",
+                                "instructions": "Insira a descrição do passo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_60ced4ac86209",
+                "label": "Pós-Graduaçao",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cede507b567",
+                "label": "Pós-Graduação",
+                "name": "pos-graduacao",
+                "type": "group",
+                "instructions": "Os campos referentes a pós-graduação",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cede9a7b568",
+                        "label": "Lista de passos",
+                        "name": "lista_de_passos",
+                        "type": "repeater",
+                        "instructions": "Lista do passo a passo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60cede9a7b569",
+                                "label": "Título do passo",
+                                "name": "titulo_do_passo",
+                                "type": "text",
+                                "instructions": "Insira o título do passo a ser explicado",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60cede9a7b56a",
+                                "label": "Descrição do passo",
+                                "name": "descricao_do_passo",
+                                "type": "wysiwyg",
+                                "instructions": "Insira a descrição do passo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-rematricula.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content"
+        ],
+        "active": true,
+        "description": ""
+    }
+]

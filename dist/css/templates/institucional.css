@@ -1,0 +1,108 @@
+.page--institucional {
+    --uj-blue: #014c84;
+    --uj-blue-dark: #003a67;
+    --uj-cyan: #58becb;
+    --uj-cream: #f8e2bc;
+    --uj-white: #fff;
+    --uj-text: #243746;
+    --uj-muted: #627481;
+    --uj-container: 1120px;
+    --uj-gutter: 24px;
+    --uj-radius: 2px;
+}
+
+.page--institucional,
+.page--institucional * { box-sizing: border-box; }
+
+.institutional-container {
+    width: min(calc(100% - (var(--uj-gutter) * 2)), var(--uj-container));
+    margin-inline: auto;
+}
+
+/* Banner: mantém a proporção real das artes, sem ampliar/cortar como no teste anterior. */
+.institutional-banner { position: relative; width: 100%; overflow: hidden; background: var(--uj-blue); }
+.institutional-banner__viewport { overflow: hidden; }
+.institutional-banner__track { display: flex; transition: transform 450ms ease; will-change: transform; }
+.institutional-banner__slide { flex: 0 0 100%; min-width: 100%; }
+.institutional-banner__slide picture { display: block; }
+.institutional-banner__image { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; }
+
+.institutional-banner__arrow {
+    position: absolute; top: 50%; z-index: 3; width: 42px; height: 42px;
+    display: grid; place-items: center; border: 0; border-radius: 50%;
+    background: rgba(255,255,255,.92); color: var(--uj-blue); font-size: 21px;
+    cursor: pointer; transform: translateY(-50%); box-shadow: 0 4px 16px rgba(0,0,0,.18);
+}
+.institutional-banner__arrow:hover { background: var(--uj-cyan); color: var(--uj-white); }
+.institutional-banner__arrow:focus-visible { outline: 3px solid var(--uj-cyan); outline-offset: 3px; }
+.institutional-banner__arrow--prev { left: 20px; }
+.institutional-banner__arrow--next { right: 20px; }
+
+.institutional-banner__dots {
+    position: absolute; z-index: 3; left: 50%; bottom: 14px; display: flex; gap: 8px;
+    transform: translateX(-50%);
+}
+.institutional-banner__dot { width: 9px; height: 9px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: transparent; cursor: pointer; }
+.institutional-banner__dot.is-active { background: #fff; }
+
+/* Introdução alinhada ao padrão visual das páginas institucionais existentes. */
+.institutional-intro { padding: 46px 0 42px; background: #f4f4f4; text-align: center; }
+.institutional-intro__container { max-width: 980px; }
+.institutional-intro__eyebrow { display: block; margin-bottom: 8px; color: var(--uj-cyan); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.institutional-intro__title { margin: 0; color: var(--uj-blue); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.05; text-transform: uppercase; }
+.institutional-intro__title::after { content: ''; display: block; width: 64px; height: 4px; margin: 18px auto 0; background: var(--uj-cyan); }
+.institutional-intro__text { max-width: 850px; margin: 22px auto 0; color: var(--uj-text); font-size: 17px; line-height: 1.65; }
+.institutional-intro__text p { margin: 0; }
+
+.institutional-section { padding: 72px 0; }
+.institutional-section--light { background: var(--uj-white); color: var(--uj-text); }
+.institutional-section--brand { background: var(--uj-blue); color: var(--uj-white); }
+.institutional-section__title { margin: 0 0 22px; color: inherit; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1.12; text-transform: uppercase; }
+.institutional-section--light .institutional-section__title { color: var(--uj-blue); }
+
+.institutional-prose { max-width: 980px; font-size: 16px; line-height: 1.75; }
+.institutional-prose p, .institutional-prose ul, .institutional-prose ol, .institutional-prose blockquote, .institutional-prose table { margin: 0 0 20px; }
+.institutional-prose > :last-child, .institutional-section__content > :last-child { margin-bottom: 0; }
+.institutional-prose a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.institutional-section--light .institutional-prose a { color: var(--uj-blue); }
+.institutional-prose ul, .institutional-prose ol { padding-left: 22px; }
+
+.institutional-media-text { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(36px, 6vw, 76px); align-items: center; }
+.institutional-media-text--media-right .institutional-media-text__media { order: 2; }
+.institutional-media-text--media-right .institutional-media-text__body { order: 1; }
+.institutional-media-text__image { display: block; width: 100%; height: auto; max-height: 470px; object-fit: cover; box-shadow: 0 18px 44px rgba(0,0,0,.16); }
+.institutional-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; box-shadow: 0 18px 44px rgba(0,0,0,.18); }
+.institutional-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.institutional-media-text__body { max-width: 520px; }
+.institutional-media-text__body .institutional-prose { font-size: 16px; }
+
+.institutional-section--cta { padding-block: 56px; }
+.institutional-cta { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.institutional-cta__content { max-width: 760px; }
+.institutional-cta__content .institutional-section__title { margin-bottom: 10px; }
+.institutional-cta__content p { margin: 0; font-size: 17px; line-height: 1.55; }
+.institutional-button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 50px; padding: 13px 25px; border: 2px solid var(--uj-cyan); background: var(--uj-cyan); color: var(--uj-white) !important; font-weight: 700; text-decoration: none; transition: .2s ease; }
+.institutional-button:hover { background: var(--uj-white); color: var(--uj-blue) !important; }
+.institutional-section--light .institutional-button:hover { border-color: var(--uj-blue); background: var(--uj-blue); color: var(--uj-white) !important; }
+.institutional-button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+@media (max-width: 899px) {
+    .page--institucional { --uj-gutter: 18px; }
+    .institutional-banner__image { max-height: none; }
+    .institutional-banner__arrow { width: 38px; height: 38px; }
+    .institutional-banner__arrow--prev { left: 10px; }
+    .institutional-banner__arrow--next { right: 10px; }
+    .institutional-intro { padding: 36px 0 34px; }
+    .institutional-intro__text { font-size: 16px; }
+    .institutional-section { padding: 50px 0; }
+    .institutional-media-text { grid-template-columns: 1fr; gap: 28px; }
+    .institutional-media-text--media-right .institutional-media-text__media,
+    .institutional-media-text--media-right .institutional-media-text__body { order: initial; }
+    .institutional-media-text__media { order: 1 !important; }
+    .institutional-media-text__body { order: 2 !important; max-width: none; }
+    .institutional-cta { align-items: flex-start; flex-direction: column; gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .institutional-banner__track, .institutional-button { transition: none; }
+}

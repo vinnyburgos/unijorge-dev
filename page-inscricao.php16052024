@@ -1,0 +1,63 @@
+<?php include 'header-clean.php'; ?>
+<?php $pathToImages = get_template_directory_uri() . '/dist/images/'; ?>
+<?php // Template Name: Inscricao ?>
+
+<?php
+  $idPage = get_post();
+?>
+<section class="inscricao">
+  <div class="inscricao__content">
+    <h1>
+      FAÇA AQUI SUA INSCRIÇÃO 
+    </h1>
+    <h2>
+      PREENCHA O FORMULÁRIO ABAIXO.
+    </h2>
+    <form name="inscricao" action="https://web.unijorge.edu.br/ProcessoSeletivoSimplificado?tipo_ingresso=" id="form-subscription-landp" method="POST">
+        <div class="input-wrapper">
+          <input type="text" required placeholder="Nome:" data-id="inscri-name" name="nome">
+        </div>
+        <div class="input-wrapper">
+          <input type="email" required placeholder="E-mail:" data-id="inscri-email" name="email">
+        </div>
+        <div class="input-wrapper">
+          <input type="text" required placeholder="Celular:" data-id="inscri-phone" name="telefone" class="mask-phone">
+        </div>
+        <div class="input-wrapper">
+          <input type="text" required placeholder="CPF:" data-id="inscri-document-number" name="cpf" mask="cpf">
+        </div>
+
+        <div class="input-wrapper">
+          <select required data-name="inscri-modality" data-id="inscri-modality" >
+            <option></option>
+          </select>
+		  <p class="select-placeholder">Modalidade</p>
+        </div>
+
+        <div class="input-wrapper">
+          <select required data-name="inscri-course" data-id="inscri-course" name="curso">
+            <option></option>
+          </select>
+	      <p class="select-placeholder">Curso</p>
+        </div>
+
+        <div class="input-wrapper">
+          <select required data-name="inscri-way-form" data-id="inscri-way-form" name="tipo_ingresso">
+            <option></option>
+          </select>
+	      <p class="select-placeholder">Forma de Ingresso</p>
+        </div>
+
+        <button class="btn" id="inscricao-btn" type="submit">CONTINUAR INSCRIÇÃO</button>
+      </form>
+  </div>
+  <div class="inscricao__footer">
+    Copyright <?php echo date("Y"); ?>
+  </div>
+</section>
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"
+  integrity="sha512-pHVGpX7F/27yZ0ISY+VVjyULApbDlD0/X0rgGbTqCE7WFW5MezNTWG/dnhtbBuICzsd0WQPgpE4REBLv+UqChw=="
+  crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/select2.full.min.js"></script>
+<?php wp_footer(); ?>

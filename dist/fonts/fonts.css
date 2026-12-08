@@ -1,0 +1,319 @@
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-100.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-100.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-100.otf") format("opentype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-200.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-200.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-200.otf") format("opentype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-300.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-300.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-300.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-700.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-700.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-400-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-600.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-600.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-600.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-600-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-600-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-600-italic.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-700.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-700.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-expanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-expanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-400-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-400-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-400-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-expanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-700.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-700.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-expanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-700-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-700-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-expanded-700-italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-semiexpanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-semiexpanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-400-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-400-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-400-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-semiexpanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-700.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-700.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "bebas-neue-pro-semiexpanded";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-700-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-700-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/bebas-neue-pro-semiexpanded-700-italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-400-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-400-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-400-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-700.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-700.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-700-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-700-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-700-italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-compressed";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-compressed-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-compressed-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-compressed-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-compressed";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-compressed-500.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-compressed-500.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-compressed-500.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-condensed";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-condensed";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-400-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-400-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-400-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-condensed";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-700.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-700.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-condensed";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-700-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-700-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-condensed-700-italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-extended";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-400.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-400.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-400.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-extended";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-400-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-400-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-400-italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-extended";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-700.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-700.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-700.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "univers-next-pro-extended";
+  src: url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-700-italic.woff2") format("woff2"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-700-italic.woff") format("woff"),
+       url("https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/univers-next-pro-extended-700-italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}

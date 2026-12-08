@@ -1,0 +1,218 @@
+.page--institutional-v2 .institutional-intro {
+    padding: 40px 0 30px;
+    background: var(--uj-institutional-light);
+}
+
+.page--institutional-v2 .institutional-intro__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(420px, .82fr);
+    gap: clamp(38px, 4.4vw, 64px);
+    align-items: center;
+}
+
+.page--institutional-v2 .institutional-intro__content {
+    min-width: 0;
+}
+
+.page--institutional-v2 .institutional-intro__title {
+    margin: 0 0 14px;
+    font-family: "bebas-neue-by-fontfabric", sans-serif;
+    font-size: clamp(38px, 3.5vw, 52px);
+    line-height: .98;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--uj-institutional-blue);
+}
+
+.page--institutional-v2 .institutional-intro__title::after {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 4px;
+    margin-top: 13px;
+    background: var(--uj-institutional-cyan);
+}
+
+.page--institutional-v2 .institutional-intro__description {
+    max-width: 720px;
+    color: var(--uj-institutional-blue-dark);
+    font-family: Neutro, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+}
+
+.page--institutional-v2 .institutional-intro__description p {
+    margin: 0;
+}
+
+/*
+ * A quantidade de destaques agora define a malha.
+ * Isto evita o quarto item "cair" sozinho para uma segunda linha no desktop.
+ */
+.page--institutional-v2 .institutional-intro__badges {
+    display: grid;
+    width: 100%;
+    align-items: stretch;
+    justify-self: stretch;
+}
+
+.page--institutional-v2 .institutional-intro__badges--count-1 {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.page--institutional-v2 .institutional-intro__badges--count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.page--institutional-v2 .institutional-intro__badges--count-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page--institutional-v2 .institutional-intro__badges--count-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.page--institutional-v2 .institutional-intro__badges--many {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+}
+
+.page--institutional-v2 .institutional-intro__badge {
+    position: relative;
+    min-width: 0;
+    min-height: 94px;
+    padding: 4px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Divisorias verticais, como no mockup. */
+.page--institutional-v2 .institutional-intro__badge:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    bottom: 13px;
+    width: 1px;
+    background: rgba(1, 76, 132, .24);
+}
+
+.page--institutional-v2 .institutional-intro__badge-value {
+    display: block;
+    color: var(--uj-institutional-blue);
+    font-family: "bebas-neue-by-fontfabric", sans-serif;
+    font-size: clamp(36px, 3vw, 46px);
+    line-height: .9;
+    font-weight: 700;
+}
+
+.page--institutional-v2 .institutional-intro__badge-label {
+    display: block;
+    max-width: 122px;
+    margin-top: 7px;
+    color: var(--uj-institutional-blue-dark);
+    font-family: Neutro, sans-serif;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.page--institutional-v2 .institutional-intro__badge-image {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 74px;
+    object-fit: contain;
+}
+
+.page--institutional-v2 .institutional-intro__badges--count-4 .institutional-intro__badge {
+    padding-inline: 10px;
+}
+
+.page--institutional-v2 .institutional-intro__badges--count-4 .institutional-intro__badge-image {
+    max-width: 112px;
+}
+
+@media (max-width: 899px) {
+    .page--institutional-v2 .institutional-intro {
+        padding: 28px 0 22px;
+    }
+
+    .page--institutional-v2 .institutional-intro__grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .page--institutional-v2 .institutional-intro__badges--count-1,
+    .page--institutional-v2 .institutional-intro__badges--count-2,
+    .page--institutional-v2 .institutional-intro__badges--count-3 {
+        grid-template-columns: repeat(var(--intro-badge-columns, 3), minmax(0, 1fr));
+    }
+
+    .page--institutional-v2 .institutional-intro__badges--count-1 {
+        --intro-badge-columns: 1;
+    }
+
+    .page--institutional-v2 .institutional-intro__badges--count-2 {
+        --intro-badge-columns: 2;
+    }
+
+    .page--institutional-v2 .institutional-intro__badges--count-3 {
+        --intro-badge-columns: 3;
+    }
+
+    .page--institutional-v2 .institutional-intro__badges--count-4,
+    .page--institutional-v2 .institutional-intro__badges--many {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page--institutional-v2 .institutional-intro__badge {
+        min-height: 78px;
+        padding-inline: 8px;
+    }
+
+    .page--institutional-v2 .institutional-intro__badge-value {
+        font-size: 32px;
+    }
+
+    .page--institutional-v2 .institutional-intro__badge-label {
+        font-size: 10px;
+    }
+
+    .page--institutional-v2 .institutional-intro__badge-image,
+    .page--institutional-v2 .institutional-intro__badges--count-4 .institutional-intro__badge-image {
+        height: 58px;
+        max-width: 108px;
+    }
+
+    /* Em 4+ itens, a grade vira 2xN e as divisorias acompanham as linhas. */
+    .page--institutional-v2 .institutional-intro__badges--count-4 .institutional-intro__badge::before,
+    .page--institutional-v2 .institutional-intro__badges--many .institutional-intro__badge::before {
+        display: none;
+    }
+
+    .page--institutional-v2 .institutional-intro__badges--count-4 .institutional-intro__badge:nth-child(even)::before,
+    .page--institutional-v2 .institutional-intro__badges--many .institutional-intro__badge:nth-child(even)::before {
+        content: "";
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 10px;
+        bottom: 10px;
+        width: 1px;
+        background: rgba(1, 76, 132, .24);
+    }
+
+    .page--institutional-v2 .institutional-intro__badges--count-4 .institutional-intro__badge:nth-child(n+3)::after,
+    .page--institutional-v2 .institutional-intro__badges--many .institutional-intro__badge:nth-child(n+3)::after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        top: 0;
+        height: 1px;
+        background: rgba(1, 76, 132, .16);
+    }
+}

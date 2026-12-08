@@ -1,0 +1,277 @@
+[
+    {
+        "key": "group_60cee27cf3b4a",
+        "title": "Campos Página Renovação FIES",
+        "fields": [
+            {
+                "key": "field_60cee27d0bff1",
+                "label": "Banner",
+                "name": "banner",
+                "type": "group",
+                "instructions": "Os campos referentes ao banner",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cee27d2ccda",
+                        "label": "Banner Desktop",
+                        "name": "banner_desktop",
+                        "type": "image",
+                        "instructions": "Insira a imagem para dispositivos desktops",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    },
+                    {
+                        "key": "field_60cee27d30789",
+                        "label": "Banner Mobile",
+                        "name": "banner_mobile",
+                        "type": "image",
+                        "instructions": "Insira a imagem para dispositivos mobile\/smartphones",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cee27d0f93b",
+                "label": "Introdução",
+                "name": "introducao",
+                "type": "group",
+                "instructions": "Os campos referentes a introdução da página",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cee27d43cdf",
+                        "label": "Título Intro",
+                        "name": "titulo_intro",
+                        "type": "text",
+                        "instructions": "Insira o título da introdução",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60cee27d47773",
+                        "label": "Descrição Intro",
+                        "name": "descricao_intro",
+                        "type": "text",
+                        "instructions": "Insira a descrição da introdução",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cee27d1e26a",
+                "label": "Renovação FIES",
+                "name": "renovacao_fies",
+                "type": "group",
+                "instructions": "Os campos referentes a graduação ead",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cee27dbe210",
+                        "label": "Parágrafo",
+                        "name": "paragrafo",
+                        "type": "textarea",
+                        "instructions": "Insira os parágrafos acima das imagens de passo a passo de veteranos",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "maxlength": "",
+                        "rows": "",
+                        "new_lines": "br"
+                    },
+                    {
+                        "key": "field_60cee5894fc61",
+                        "label": "Texto do link",
+                        "name": "texto_do_link",
+                        "type": "text",
+                        "instructions": "Insira o texto do link",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60cee5a84fc62",
+                        "label": "URL do link",
+                        "name": "url_do_link",
+                        "type": "url",
+                        "instructions": "Insira a URL do link",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": ""
+                    },
+                    {
+                        "key": "field_60cee27dc55f2",
+                        "label": "Lista de passos",
+                        "name": "lista_de_passos",
+                        "type": "repeater",
+                        "instructions": "Lista do passo a passo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60cee27de7471",
+                                "label": "Título do passo",
+                                "name": "titulo_do_passo",
+                                "type": "text",
+                                "instructions": "Insira o título do passo a ser explicado",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60cee27deb52c",
+                                "label": "Descrição do passo",
+                                "name": "descricao_do_passo",
+                                "type": "wysiwyg",
+                                "instructions": "Insira a descrição do passo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-renovacao-fies.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content"
+        ],
+        "active": true,
+        "description": ""
+    }
+]

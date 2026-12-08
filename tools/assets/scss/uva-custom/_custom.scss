@@ -1,0 +1,15 @@
+.dataTable {
+  tbody {
+    tr {
+      td {
+        svg {
+          cursor: pointer;
+
+          &.delete {
+            color: red;
+          }
+        }
+      }
+    }
+  }
+}

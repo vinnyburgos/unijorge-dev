@@ -1,0 +1,194 @@
+<?php
+$firstCategoryParentId = (int)$_GET['firstCategoryParentId'];
+$firstCategoryId = (int)$_GET['firstCategoryId'];
+$secondCategoryParentId = (int)$_GET['secondCategoryParentId'];
+$secondCategoryId = (int)$_GET['secondCategoryId'];
+?>
+<section class="courses">
+  <div class="courses__top">
+    <div class="top__wrapper">
+      <div class="courses__tabs tabs" data-active-tab="courses-1">
+        <div class="courses__tab">
+          <input type="radio" name="courses-tab" data-category-id="" id="tab-courses-1" checked />
+          <label for="tab-courses-1">
+            <img src="<?php echo $pathToImages ?>courses/todas-as-areas.png">
+            Todas as<br /> áreas
+          </label>
+        </div>
+        <?php
+          $studyAreaCategoryId = get_category_by_slug('areas-de-estudo')->term_id;
+          $categories = get_categories( array(
+            'orderby' => 'name',
+            'order'   => 'ASC',
+            'parent' => $studyAreaCategoryId,
+          ));
+          $count = 2;
+          foreach($categories as $category) :
+            $categoryParentId = get_category($category->parent)->term_id;
+        ?>
+        <div class="courses__tab">
+          <input type="radio" name="courses-tab" data-category-parent-id="<?php echo $categoryParentId;?>"
+            data-category-id="<?php echo $category->term_id;?>" id="tab-courses-<?php echo $count;?>" />
+          <label for="tab-courses-<?php echo $count;?>">
+            <img src="<?php echo $pathToImages ?>courses/<?php echo $category->term_id;?>.png">
+            <?php echo $category->name; ?>
+          </label>
+        </div>
+        <?php $count++; endforeach;?>
+      </div>
+
+      <div class="courses__filters">
+        <div class="courses__filter courses__filter--search">
+          <div class="filter__input filter__input--search">
+            <input type="text" id="courses-search" placeholder="Buscando o curso que deseja" />
+            <div class="filter__button filter__button--search active"></div>
+            <div class="filter__button filter__button--clear"></div>
+          </div>
+        </div>
+
+        <div class="courses__filter">
+          <p class="filter__text">Tipo de programa</p>
+
+          <div class="filter__input">
+            <select name="type-program" class="filter__input__type-program">
+              <option value="" class="mobile-only">Tipo de programa</option>
+              <option value="" class="desktop-only">Qualquer</option>
+              <?php
+                $categorieTypeProgramsId = get_category_by_slug('tipos-de-cursos')->term_id;
+                $categoriesTypePrograms = get_categories(array('child_of' => $categorieTypeProgramsId, 'hide_empty' => 1));
+              ?>
+              <?php foreach($categoriesTypePrograms as &$category) : ?>
+                <option data-category-parent-id="<?php echo $categorieTypeProgramsId;?>" data-category-id="<?php echo $category->term_id;?>" value="<?php echo $category->term_id;?>" class="dynamic-item">
+                  <?php echo $category->name;?>
+                </option>
+              <?php endforeach;?>
+            </select>
+          </div>
+        </div>
+
+		<div class="courses__filter">
+          <p class="filter__text">Modalidade do curso</p>
+          <?php
+            $categorieModalitiesId = get_category_by_slug('modalidades')->term_id;
+            $categoriesModalities = get_categories(array('child_of' => $categorieModalitiesId, 'hide_empty' => 1));
+          ?>
+          <div class="filter__input">
+            <select name="modality" class="filter__input__modality">
+              <option value="" class="mobile-only">Modalidade</option>
+              <option value="" class="desktop-only">Qualquer</option>
+              <?php foreach($categoriesModalities as &$category) : ?>
+                <option data-category-parent-id="<?php echo $categorieModalitiesId;?>" data-category-id="<?php echo $category->term_id;?>" value="<?php echo $category->term_id;?>" class="hideable">
+                  <?php echo $category->name;?>
+                </option>
+              <?php endforeach;?>
+            </select>
+          </div>
+        </div>
+
+        <div class="courses__filter">
+          <p class="filter__text">Campi/Unidades</p>
+
+          <div class="filter__input">
+            <?php
+              $argsCampiPolo = array(
+                'post_type' => 'campi-polos',
+                'posts_per_page'=> -1,
+                'post_status' => array( 'publish'),
+                'orderby'=>'title',
+                'order'=>'ASC'
+              );
+              $result = new WP_Query($argsCampiPolo);
+            ?>
+            <select name="campi-polo" class="filter__input__campi-polo">
+              <option value="" class="mobile-only">Campi/Unidades</option>
+              <option value="" class="desktop-only">Qualquer</option>
+              <?php while ( $result->have_posts() ) : $result->the_post(); ?>
+                <option value="<?php the_ID(); ?>"><?php the_title(); ?></option>
+              <?php endwhile; ?>
+              <?php wp_reset_postdata(); ?>
+            </select>
+          </div>
+        </div>
+
+        <div class="courses__filter desktop-only">
+          <p class="filter__text">Ordenar por</p>
+
+          <div class="filter__input">
+            <select class="filter__input__order">
+              <option value="">Qualquer</option>
+              <option value="alphabetic">Ordem Alfabética</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="courses__list">
+    <div class="courses__list__loader loader loader--hide"></div>
+    <div class="list__grid">
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- criação de cta inscreva-se temporariamente, até descobrir a falha vin -->
+<script>
+  function adicionarBotoesInscricao() {
+    const container = document.querySelector('.courses__list');
+    if (!container) return;
+
+    const HREF_INSCRICAO = 'https://app.unijorge.edu.br/inscricao/Home/IndexLab';
+
+    const processarCards = () => {
+      const courses = container.querySelectorAll('.list__course');
+
+      courses.forEach(course => {
+        const buttonWrapper = course.querySelector('.course__buttons');
+        if (!buttonWrapper) return;
+
+        // Verifica se já não inseriu o botão antes para evitar duplicação
+        const jaExisteInscricao = buttonWrapper.querySelector('#btn_inscreva-se_lista-de-cursos');
+        if (jaExisteInscricao) return;
+
+        const aboutBtn = buttonWrapper.querySelector('a.course__button.about');
+        const totalButtons = buttonWrapper.querySelectorAll('a.course__button');
+
+        // Se houver apenas 1 botão e ele for o 'about'
+        if (aboutBtn && totalButtons.length === 1) {
+          const novoBotao = document.createElement('a');
+          novoBotao.className = 'course__button';
+          novoBotao.id = 'btn_inscreva-se_lista-de-cursos';
+          novoBotao.href = HREF_INSCRICAO;
+          novoBotao.textContent = 'Inscreva-se';
+
+          // Insere o novo botão logo após o botão "about"
+          aboutBtn.insertAdjacentElement('afterend', novoBotao);
+        }
+      });
+    };
+
+    // Executa uma vez de imediato
+    processarCards();
+
+    // Observa inserções dinâmicas de novos cards dentro de .courses__list
+    const observer = new MutationObserver(() => {
+      processarCards();
+    });
+
+    observer.observe(container, {
+      childList: true,
+      subtree: true
+    });
+  }
+
+  // Inicializa quando o DOM estiver pronto
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', adicionarBotoesInscricao);
+  } else {
+    adicionarBotoesInscricao();
+  }
+</script>
+<!-- criação de cta inscreva-se temporariamente, até descobrir a falha vin -->

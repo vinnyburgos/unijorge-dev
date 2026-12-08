@@ -1,0 +1,159 @@
+.page--institutional-v2 .institutional-highlight {
+    padding: 0 0 clamp(48px, 5vw, 72px);
+    background: #f6f7f8;
+    color: #243746;
+}
+
+/* Quando o destaque vem logo depois do Corpo Diretivo, aproxima os dois
+   componentes para reproduzir a composicao aprovada no mockup. */
+.page--institutional-v2 .institutional-people-groups + .institutional-highlight {
+    margin-top: -52px;
+}
+
+.page--institutional-v2 .institutional-highlight__inner {
+    width: min(100% - 48px, 1120px);
+    margin-inline: auto;
+}
+
+.page--institutional-v2 .institutional-highlight__card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 116px;
+    overflow: hidden;
+    border: 1px solid rgba(1, 76, 132, .12);
+    border-radius: 12px;
+    background: linear-gradient(90deg, #e2f7fa 0%, #f3fbfc 100%);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 76, 132, .06);
+}
+
+.page--institutional-v2 .institutional-highlight__card.no-icon {
+    grid-template-columns: 1fr;
+}
+
+.page--institutional-v2 .institutional-highlight__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    border-right: 2px solid rgba(1, 76, 132, .35);
+}
+
+.page--institutional-v2 .institutional-highlight__icon-svg {
+    display: block;
+    width: 38px;
+    height: 38px;
+}
+
+.page--institutional-v2 .institutional-highlight__content {
+    display: grid;
+    grid-template-columns: minmax(230px, .8fr) minmax(0, 1.55fr);
+    gap: 34px;
+    align-items: center;
+    padding: 24px 54px 24px 28px;
+}
+
+.page--institutional-v2 .institutional-highlight__card.no-icon .institutional-highlight__content {
+    padding-left: 30px;
+}
+
+.page--institutional-v2 .institutional-highlight__title {
+    display: block;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(24px, 2.1vw, 31px);
+    line-height: 1.05;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--uj-institutional-blue, #014c84);
+}
+
+.page--institutional-v2 .institutional-highlight__text {
+    display: block;
+    font-family: Neutro, Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: #526775;
+}
+
+.page--institutional-v2 .institutional-highlight__card.is-clickable {
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.page--institutional-v2 .institutional-highlight__card.is-clickable::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--uj-institutional-blue, #014c84);
+    border-right: 2px solid var(--uj-institutional-blue, #014c84);
+    transform: translateY(-50%) rotate(45deg);
+    transition: transform .18s ease;
+}
+
+.page--institutional-v2 .institutional-highlight__card.is-clickable:hover,
+.page--institutional-v2 .institutional-highlight__card.is-clickable:focus-visible {
+    border-color: rgba(41, 191, 203, .7);
+    box-shadow: 0 9px 24px rgba(0, 76, 132, .12);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.page--institutional-v2 .institutional-highlight__card.is-clickable:hover::after,
+.page--institutional-v2 .institutional-highlight__card.is-clickable:focus-visible::after {
+    transform: translate(3px, -50%) rotate(45deg);
+}
+
+@media (max-width: 899px) {
+    .page--institutional-v2 .institutional-highlight {
+        padding-bottom: 46px;
+    }
+
+    .page--institutional-v2 .institutional-people-groups + .institutional-highlight {
+        margin-top: -30px;
+    }
+
+    .page--institutional-v2 .institutional-highlight__inner {
+        width: min(100% - 32px, 680px);
+    }
+
+    .page--institutional-v2 .institutional-highlight__card,
+    .page--institutional-v2 .institutional-highlight__card.no-icon {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .page--institutional-v2 .institutional-highlight__icon {
+        width: 62px;
+        height: 62px;
+        margin: 20px 0 0 20px;
+        border-right: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .64);
+    }
+
+    .page--institutional-v2 .institutional-highlight__icon-svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .page--institutional-v2 .institutional-highlight__content,
+    .page--institutional-v2 .institutional-highlight__card.no-icon .institutional-highlight__content {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 18px 48px 24px 20px;
+    }
+
+    .page--institutional-v2 .institutional-highlight__title {
+        font-size: 27px;
+    }
+
+    .page--institutional-v2 .institutional-highlight__text {
+        font-size: 15px;
+    }
+}

@@ -1,0 +1,378 @@
+[
+    {
+        "key": "group_60cb9a2121c22",
+        "title": "Campos Página Sala de imprensa",
+        "fields": [
+            {
+                "key": "field_60cb9a3b499b8",
+                "label": "Banner",
+                "name": "banner",
+                "type": "group",
+                "instructions": "Os campos referentes ao banner",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cb9a4f499b9",
+                        "label": "Banner Desktop",
+                        "name": "banner_desktop",
+                        "type": "image",
+                        "instructions": "Insira a imagem do banner para dispositivos desktops",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    },
+                    {
+                        "key": "field_60cb9a6c499ba",
+                        "label": "Banner Mobile",
+                        "name": "banner_mobile",
+                        "type": "image",
+                        "instructions": "Insira a imagem para dispositivos mobile\/smartphones",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cb9f6606688",
+                "label": "Título da seção",
+                "name": "titulo_da_secao",
+                "type": "group",
+                "instructions": "O campo referente ao título da seção",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cb9f9806689",
+                        "label": "Título",
+                        "name": "titulo",
+                        "type": "text",
+                        "instructions": "Insira o título da seção",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cbb4e5923e0",
+                "label": "Contato",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cbb4f6923e1",
+                "label": "Conteúdo Contato",
+                "name": "conteudo_contato",
+                "type": "group",
+                "instructions": "Campo referente a descrição da tab de contato",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cbb51c923e2",
+                        "label": "Descrição",
+                        "name": "descricao",
+                        "type": "text",
+                        "instructions": "Insira a descrição",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60ccbdc21f392",
+                        "label": "Descrição Destaque",
+                        "name": "descricao_destaque",
+                        "type": "wysiwyg",
+                        "instructions": "Insira a descrição que terá o destaque",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "tabs": "all",
+                        "toolbar": "full",
+                        "media_upload": 1,
+                        "delay": 0
+                    },
+                    {
+                        "key": "field_60ccbddd1f393",
+                        "label": "Descrição Lista",
+                        "name": "descricao_lista",
+                        "type": "repeater",
+                        "instructions": "Campos da lista de contatos",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60ccbfc00a41e",
+                                "label": "Contato Lista",
+                                "name": "contato_lista",
+                                "type": "wysiwyg",
+                                "instructions": "Insira o contato da lista",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_60cca61054c53",
+                "label": "Cadastro",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cca62dfc459",
+                "label": "Conteúdo Cadastro",
+                "name": "conteudo_cadastro",
+                "type": "group",
+                "instructions": "Os campos da aba de cadastro",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cca64dfc45a",
+                        "label": "Parágrafo",
+                        "name": "paragrafo",
+                        "type": "text",
+                        "instructions": "Insira o texto que fica acima do formulário",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cca7d74e77f",
+                "label": "Downloads",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60ccb9a1f36a6",
+                "label": "Conteúdo Downloads",
+                "name": "conteudo_downloads",
+                "type": "group",
+                "instructions": "Campos da aba de downloads",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60ccb9e0f36a9",
+                        "label": "Descrição",
+                        "name": "descricao",
+                        "type": "textarea",
+                        "instructions": "Insira a descrição acima do formulário",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "maxlength": "",
+                        "rows": "",
+                        "new_lines": "br"
+                    },
+                    {
+                        "key": "field_60ccb9bcf36a7",
+                        "label": "Texto Botão",
+                        "name": "texto_botao",
+                        "type": "text",
+                        "instructions": "Insira o texto do botão",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60ccb9ccf36a8",
+                        "label": "URL botão",
+                        "name": "url_botao",
+                        "type": "url",
+                        "instructions": "Insira a URL do botão",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": ""
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-sala-imprensa.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content"
+        ],
+        "active": true,
+        "description": ""
+    }
+]

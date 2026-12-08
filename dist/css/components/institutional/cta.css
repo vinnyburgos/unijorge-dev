@@ -1,0 +1,30 @@
+.page--institutional-v2 .institutional-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.page--institutional-v2 .institutional-cta__content {
+    max-width: 760px;
+}
+
+.page--institutional-v2 .institutional-cta__text {
+    margin: 0;
+    font-family: Neutro, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.page--institutional-v2 .institutional-cta .institutional-button {
+    flex: 0 0 auto;
+    margin-top: 0;
+}
+
+@media (max-width: 700px) {
+    .page--institutional-v2 .institutional-cta__inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+    }
+}

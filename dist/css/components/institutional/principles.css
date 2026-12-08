@@ -1,0 +1,121 @@
+.page--institutional-v2 .institutional-principles {
+    padding-block: 42px 54px;
+    background: var(--uj-institutional-light);
+}
+
+.page--institutional-v2 .institutional-principles__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+.page--institutional-v2 .institutional-principles__item {
+    padding: 0 34px;
+}
+
+.page--institutional-v2 .institutional-principles__item:first-child { padding-left: 0; }
+.page--institutional-v2 .institutional-principles__item:last-child { padding-right: 0; }
+.page--institutional-v2 .institutional-principles__item + .institutional-principles__item {
+    border-left: 1px solid var(--uj-institutional-border);
+}
+
+.page--institutional-v2 .institutional-principles__heading {
+    margin: 0;
+}
+
+.page--institutional-v2 .institutional-principles__trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    pointer-events: none;
+}
+
+.page--institutional-v2 .institutional-principles__title {
+    display: block;
+    margin: 0 0 12px;
+    color: var(--uj-institutional-blue);
+    font-family: Neutro, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.page--institutional-v2 .institutional-principles__icon {
+    display: none;
+}
+
+.page--institutional-v2 .institutional-principles__content {
+    color: var(--uj-institutional-text);
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.page--institutional-v2 .institutional-principles__content p {
+    margin: 0;
+}
+
+.page--institutional-v2 .institutional-principles__extra {
+    max-width: none;
+    margin-top: 34px;
+    color: var(--uj-institutional-text);
+}
+
+@media (max-width: 899px) {
+    .page--institutional-v2 .institutional-principles {
+        padding-block: 30px 24px;
+        background: #fff;
+    }
+
+    .page--institutional-v2 .institutional-principles__grid {
+        grid-template-columns: 1fr;
+        border-top: 1px solid var(--uj-institutional-border);
+    }
+
+    .page--institutional-v2 .institutional-principles__item,
+    .page--institutional-v2 .institutional-principles__item:first-child,
+    .page--institutional-v2 .institutional-principles__item:last-child {
+        padding: 0;
+        border-left: 0;
+        border-bottom: 1px solid var(--uj-institutional-border);
+    }
+
+    .page--institutional-v2 .institutional-principles__trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 50px;
+        cursor: pointer;
+        pointer-events: auto;
+    }
+
+    .page--institutional-v2 .institutional-principles__title {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    .page--institutional-v2 .institutional-principles__icon {
+        display: block;
+    }
+
+    .page--institutional-v2 .institutional-principles__icon::before {
+        content: "+";
+        color: var(--uj-institutional-blue);
+        font-size: 20px;
+    }
+
+    .page--institutional-v2 .institutional-principles__trigger[aria-expanded="true"] .institutional-principles__icon::before {
+        content: "−";
+    }
+
+    .page--institutional-v2 .institutional-principles__content {
+        padding: 0 0 18px;
+        font-size: 14px;
+    }
+
+    .page--institutional-v2 .institutional-principles__extra {
+        margin-top: 24px;
+    }
+}

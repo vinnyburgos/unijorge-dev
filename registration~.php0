@@ -1,0 +1,153 @@
+<section class="registration">
+  <div class="registration__wrapper">
+    <p class="registration__title">Escolha o curso que combina com você. São diversas opções em formatos flexíveis.</p>
+
+    <div class="registration__search">
+      <div class="registration__input">
+        <form>
+          <input data-search-course="" type="text" placeholder="O que você vai estudar?" />
+          <button></button>
+        </form>
+      </div>
+
+      <p class="registration__text">Você pode encontrar seu curso através:</p>
+
+      <div class="tabs" data-active-tab="field">
+        <div class="tab">
+          <input type="radio" name="registration-tab" id="tab-field" checked />
+          <label for="tab-field">Área de<br class="mobile-only" /> estudo</label>
+        </div>
+
+        <div class="tab">
+          <input type="radio" name="registration-tab" id="tab-type" />
+          <label for="tab-type">Tipos de<br class="mobile-only" /> cursos</label>
+        </div>
+
+        <div class="tab">
+          <input type="radio" name="registration-tab" id="tab-modality" />
+          <label for="tab-modality">Modalidade</label>
+        </div>
+      </div>
+
+      <div class="tab-content" data-tab-content="field">
+        <div class="registration__courses">
+          <?php
+            $studyAreasCategoryId = get_category_by_slug('areas-de-estudo')->term_id;
+            $argsSubCategoriesStudyAreas = array('child_of' => $studyAreasCategoryId);
+            $subCategoriesStudyAreas = get_categories($argsSubCategoriesStudyAreas);
+          ?>
+          <?php foreach($subCategoriesStudyAreas as $subCategorieStudyArea) : ?>
+          <?php
+            $categoryName = $subCategorieStudyArea->name;
+            $numberCoursesCategory = $subCategorieStudyArea->count;
+            $categoryId = $subCategorieStudyArea->term_id;
+            $categoryParentStudyAreaId = get_category($subCategorieStudyArea->parent)->term_id;
+          ?>
+          <a data-category-parent-id="<?php echo $categoryParentStudyAreaId;?>"
+            data-filter-sub-category-id="<?php echo $categoryId; ?>" href="#" class="item">
+            <p class="item__text"><?php echo $categoryName;?></p>
+            <p class="item__number">
+              <?php echo $numberCoursesCategory;?>
+              cursos
+            </p>
+          </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <div class="tab-content" data-tab-content="type">
+        <div class="registration__courses">
+          <?php
+            $typeProgramsCategoryId = get_category_by_slug('tipos-de-cursos')->term_id;
+            $argsSubCategoriesTypePrograms = array('child_of' => $typeProgramsCategoryId);
+            $subCategoriesTypePrograms = get_categories($argsSubCategoriesTypePrograms);
+          ?>
+          <?php foreach($subCategoriesTypePrograms as $subCategorieTypeProgram) : ?>
+          <?php
+            $categoryName = $subCategorieTypeProgram->name;
+            $numberCoursesCategory = $subCategorieTypeProgram->count;
+            $categoryId = $subCategorieTypeProgram->term_id;
+            $categoryParentTypeProgramId = get_category($subCategorieTypeProgram->parent)->term_id;
+          ?>
+          <a data-category-parent-id="<?php echo $categoryParentTypeProgramId;?>"
+            data-filter-sub-category-id="<?php echo $categoryId; ?>" href="#" class="item">
+            <p class="item__text"><?php echo $categoryName;?></p>
+            <p class="item__number"><?php echo $numberCoursesCategory;?> cursos</p>
+          </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <div class="tab-content" data-tab-content="modality">
+        <div class="registration__courses">
+          <?php
+            $modalitiesCategoryId = get_category_by_slug('modalidades')->term_id;
+            $argsSubCategoriesModalities = array('child_of' => $modalitiesCategoryId);
+            $argsSubCategoriesModalities = get_categories($argsSubCategoriesModalities);
+          ?>
+          <?php foreach($argsSubCategoriesModalities as $subCategorieModality) : ?>
+          <?php
+            $categoryName = $subCategorieModality->name;
+            $numberCoursesCategory = $subCategorieModality->count;
+            $categoryId = $subCategorieModality->term_id;
+            $categoryParentModalityId = get_category($subCategorieModality->parent)->term_id;
+          ?>
+          <a data-category-parent-id="<?php echo $categoryParentModalityId;?>"
+            data-filter-sub-category-id="<?php echo $categoryId; ?>" href="#" class="item">
+            <p class="item__text"><?php echo $categoryName;?></p>
+            <p class="item__number"><?php echo $numberCoursesCategory;?> cursos</p>
+          </a>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <div class="registration__doubt">
+        <p class="doubt__title">AINDA EM DÚVIDA?</p>
+
+        <div class="doubt__links">
+          <a href="https://blog.unijorge.edu.br/vocacional-perfil-profissional/">Teste vocacional</a>
+          <a href="https://admission.worka.love/chat/unijorge">Teste de orientação<br class="mobile-only" /> de
+            carreira</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="registration__form">
+      <p class="form__title">Faça sua inscrição:</p>
+
+      <form id="registration-form" method="POST" action="https://web.unijorge.edu.br/ProcessoSeletivoSimplificado">
+        <input required type="text" data-id="registration-name" name="nome" placeholder="Nome">
+        <input required type="email" data-id="registration-email" name="email" placeholder="E-mail">
+        <input required type="text" id="registration-phone" data-id="registration-phone" name="telefone" placeholder="Telefone">
+        <input required type="text"  id="registration-cpf" data-id="registration-cpf" name="cpf" placeholder="CPF">
+        <div class="form__select">
+          <select required data-name="registration-way-form" data-id="registration-way-form" name="tipo_ingresso">
+            <option></option>
+          </select>
+          <p class="select-placeholder">Forma de Ingresso</p>
+        </div>
+        <div class="form__select">
+          <select required data-name="registration-modality" data-id="registration-modality" name="modalidade">
+            <option></option>
+          </select>
+          <p class="select-placeholder">Modalidade</p>
+        </div>
+
+        <div class="form__select">
+          <select required data-name="registration-course" data-id="registration-course" name="curso" data-placeholder="Curso">
+            <option></option>
+          </select>
+          <p class="select-placeholder">Curso</p>
+        </div>
+      <div class="form__buttons">
+        <button type="submit" class="btn btn--blue">Continuar Inscrição</button>
+        <a href="javascript:void(0)" class="btn btn--blue" id="more-info-home">Mais informações dos programas</a>
+      </div>
+      <p class="form__message success">Seu cadastro foi realizado com sucesso. Em breve entraremos em contato.</p>
+      <p class="form__message error"></p>
+      </form>
+
+    </div>
+  </div>
+
+</section>

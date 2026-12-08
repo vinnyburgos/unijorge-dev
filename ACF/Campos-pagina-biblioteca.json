@@ -1,0 +1,1553 @@
+[
+    {
+        "key": "group_60cef0b8de13c",
+        "title": "Campos Página Biblioteca",
+        "fields": [
+            {
+                "key": "field_60cef0b8e9dcf",
+                "label": "Banner",
+                "name": "banner",
+                "type": "group",
+                "instructions": "Os campos referentes ao banner",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cef0b9172a6",
+                        "label": "Banner Desktop",
+                        "name": "banner_desktop",
+                        "type": "image",
+                        "instructions": "Insira a imagem para dispositivos desktops",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    },
+                    {
+                        "key": "field_60cef0b91ad36",
+                        "label": "Banner Mobile",
+                        "name": "banner_mobile",
+                        "type": "image",
+                        "instructions": "Insira a imagem para dispositivos mobile\/smartphones",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef0b8ed835",
+                "label": "Introdução",
+                "name": "introducao",
+                "type": "group",
+                "instructions": "Os campos referentes a introdução da página",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cef0b931d5c",
+                        "label": "Título Intro",
+                        "name": "titulo_intro",
+                        "type": "text",
+                        "instructions": "Insira o título da introdução",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60cef0b93596d",
+                        "label": "Descrição Intro",
+                        "name": "descricao_intro",
+                        "type": "text",
+                        "instructions": "Insira a descrição da introdução",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef0b8f131f",
+                "label": "Bibliotecas",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cf5ed950cc2",
+                "label": "Bibliotecas",
+                "name": "bibliotecas",
+                "type": "group",
+                "instructions": "Os campos referentes as bibliotecas de cada campus",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cf5f1d50cc3",
+                        "label": "Listagem de Bibliotecas",
+                        "name": "listagem_de_bibliotecas",
+                        "type": "repeater",
+                        "instructions": "Campos de cada biblioteca",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "block",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60d039cf80881",
+                                "label": "Tipo de Conteúdo",
+                                "name": "tipo_de_conteudo",
+                                "type": "select",
+                                "instructions": "Escolha o tipo de conteúdo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "choices": {
+                                    "subtitulo": "Imagem, Título, subtítulo, descrição e botão",
+                                    "titulo": "Imagem, Título, descrição e botão",
+                                    "lista": "Imagem, Título, subtítulo e lista"
+                                },
+                                "default_value": false,
+                                "allow_null": 0,
+                                "multiple": 0,
+                                "ui": 0,
+                                "return_format": "value",
+                                "ajax": 0,
+                                "placeholder": ""
+                            },
+                            {
+                                "key": "field_60cf5f4950cc4",
+                                "label": "Imagem",
+                                "name": "imagem",
+                                "type": "image",
+                                "instructions": "Insira a imagem da biblioteca",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "medium",
+                                "library": "all",
+                                "min_width": "",
+                                "min_height": "",
+                                "min_size": "",
+                                "max_width": "",
+                                "max_height": "",
+                                "max_size": "",
+                                "mime_types": ""
+                            },
+                            {
+                                "key": "field_60cf5f6650cc5",
+                                "label": "Título",
+                                "name": "titulo",
+                                "type": "text",
+                                "instructions": "Insira o título da biblioteca",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60d03a9880882",
+                                "label": "Subtítulo",
+                                "name": "subtitulo",
+                                "type": "text",
+                                "instructions": "Insira um subtítulo",
+                                "required": 0,
+                                "conditional_logic": [
+                                    [
+                                        {
+                                            "field": "field_60d039cf80881",
+                                            "operator": "==",
+                                            "value": "subtitulo"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "field": "field_60d039cf80881",
+                                            "operator": "==",
+                                            "value": "lista"
+                                        }
+                                    ]
+                                ],
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60cf5f7f50cc6",
+                                "label": "Descrição",
+                                "name": "descricao",
+                                "type": "wysiwyg",
+                                "instructions": "Insira a descrição da biblioteca",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_60cf5fb650cc7",
+                                "label": "Botão",
+                                "name": "botao",
+                                "type": "text",
+                                "instructions": "Insira o texto do botão",
+                                "required": 0,
+                                "conditional_logic": [
+                                    [
+                                        {
+                                            "field": "field_60d039cf80881",
+                                            "operator": "==",
+                                            "value": "subtitulo"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "field": "field_60d039cf80881",
+                                            "operator": "==",
+                                            "value": "titulo"
+                                        }
+                                    ]
+                                ],
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_60d0485793b65",
+                        "label": "Modal Bibliotecas",
+                        "name": "modal_bibliotecas",
+                        "type": "group",
+                        "instructions": "Os campos referentes aos modais de cada biblioteca",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_60d0487793b66",
+                                "label": "Listagem de Modal",
+                                "name": "listagem_de_modal",
+                                "type": "repeater",
+                                "instructions": "Campos da listagem de modal",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "collapsed": "",
+                                "min": 0,
+                                "max": 0,
+                                "layout": "block",
+                                "button_label": "",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_60d048a793b67",
+                                        "label": "Título",
+                                        "name": "titulo",
+                                        "type": "text",
+                                        "instructions": "Insira o título do modal",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "maxlength": ""
+                                    },
+                                    {
+                                        "key": "field_60d0493c93b68",
+                                        "label": "Imagem Modal",
+                                        "name": "imagem_modal",
+                                        "type": "image",
+                                        "instructions": "Insira a imagem do modal",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array",
+                                        "preview_size": "medium",
+                                        "library": "all",
+                                        "min_width": "",
+                                        "min_height": "",
+                                        "min_size": "",
+                                        "max_width": "",
+                                        "max_height": "",
+                                        "max_size": "",
+                                        "mime_types": ""
+                                    },
+                                    {
+                                        "key": "field_60d0498893b6a",
+                                        "label": "Localização",
+                                        "name": "localizacao",
+                                        "type": "wysiwyg",
+                                        "instructions": "Insira a localização",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "tabs": "all",
+                                        "toolbar": "full",
+                                        "media_upload": 1,
+                                        "delay": 0
+                                    },
+                                    {
+                                        "key": "field_60d049a993b6b",
+                                        "label": "Telefones",
+                                        "name": "telefones",
+                                        "type": "wysiwyg",
+                                        "instructions": "Insira os telefones para contato",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "tabs": "all",
+                                        "toolbar": "full",
+                                        "media_upload": 1,
+                                        "delay": 0
+                                    },
+                                    {
+                                        "key": "field_60d0495593b69",
+                                        "label": "Funcionamento",
+                                        "name": "funcionamento",
+                                        "type": "wysiwyg",
+                                        "instructions": "Insira o funcionamento do campus em questão",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "tabs": "all",
+                                        "toolbar": "full",
+                                        "media_upload": 1,
+                                        "delay": 0
+                                    },
+                                    {
+                                        "key": "field_60d049c993b6c",
+                                        "label": "Parágrafo",
+                                        "name": "paragrafo",
+                                        "type": "textarea",
+                                        "instructions": "Insira a descrição",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "placeholder": "",
+                                        "maxlength": "",
+                                        "rows": "",
+                                        "new_lines": "br"
+                                    },
+                                    {
+                                        "key": "field_60d0993bfa60b",
+                                        "label": "Texto do botão",
+                                        "name": "texto_do_botao",
+                                        "type": "text",
+                                        "instructions": "Insira o texto do botão",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "maxlength": ""
+                                    },
+                                    {
+                                        "key": "field_60d0994efa60c",
+                                        "label": "URL do botão",
+                                        "name": "url_do_botao",
+                                        "type": "url",
+                                        "instructions": "Insira a URL do botão",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "placeholder": ""
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_60d0247010801",
+                        "label": "Lista de Ferramentas",
+                        "name": "lista_de_ferramentas",
+                        "type": "group",
+                        "instructions": "Os campos referentes a lista de ferramentas ABNT",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_60d024d410803",
+                                "label": "Lista ferramentas ABNT",
+                                "name": "lista_ferramentas_abnt",
+                                "type": "repeater",
+                                "instructions": "A lista de ferramentas de normatização ABNT",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "collapsed": "",
+                                "min": 0,
+                                "max": 0,
+                                "layout": "block",
+                                "button_label": "",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_60d0249310802",
+                                        "label": "Tipo de conteúdo",
+                                        "name": "tipo_de_conteudo",
+                                        "type": "select",
+                                        "instructions": "Escolha o tipo de conteúdo",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "choices": {
+                                            "texto": "Somente Texto",
+                                            "imagem": "Imagem e Texto"
+                                        },
+                                        "default_value": false,
+                                        "allow_null": 0,
+                                        "multiple": 0,
+                                        "ui": 0,
+                                        "return_format": "value",
+                                        "ajax": 0,
+                                        "placeholder": ""
+                                    },
+                                    {
+                                        "key": "field_60d0250b10804",
+                                        "label": "Título",
+                                        "name": "titulo",
+                                        "type": "text",
+                                        "instructions": "Insira o título",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "maxlength": ""
+                                    },
+                                    {
+                                        "key": "field_60d0254710805",
+                                        "label": "Descrição",
+                                        "name": "descricao",
+                                        "type": "textarea",
+                                        "instructions": "Insira uma pequena descrição",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "placeholder": "",
+                                        "maxlength": "",
+                                        "rows": "",
+                                        "new_lines": "br"
+                                    },
+                                    {
+                                        "key": "field_60d0259910806",
+                                        "label": "Imagem ferramenta",
+                                        "name": "imagem_ferramenta",
+                                        "type": "image",
+                                        "instructions": "Insira a imagem da ferramenta",
+                                        "required": 0,
+                                        "conditional_logic": [
+                                            [
+                                                {
+                                                    "field": "field_60d0249310802",
+                                                    "operator": "==",
+                                                    "value": "imagem"
+                                                }
+                                            ]
+                                        ],
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array",
+                                        "preview_size": "medium",
+                                        "library": "all",
+                                        "min_width": "",
+                                        "min_height": "",
+                                        "min_size": "",
+                                        "max_width": "",
+                                        "max_height": "",
+                                        "max_size": "",
+                                        "mime_types": ""
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef0b904917",
+                "label": "Acervo",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cf67e1f7924",
+                "label": "Acervo",
+                "name": "acervo",
+                "type": "group",
+                "instructions": "Os campos da aba de acervo",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cf67f5f7925",
+                        "label": "Título",
+                        "name": "titulo",
+                        "type": "text",
+                        "instructions": "Insira o título da aba",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60cf6808f7926",
+                        "label": "Descrição",
+                        "name": "descricao",
+                        "type": "textarea",
+                        "instructions": "Insira a descrição da aba de acervo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "maxlength": "",
+                        "rows": "",
+                        "new_lines": "br"
+                    },
+                    {
+                        "key": "field_60cf6823f7927",
+                        "label": "Texto do botão",
+                        "name": "texto_do_botao",
+                        "type": "text",
+                        "instructions": "Insira o texto do botão",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60cf682ff7928",
+                        "label": "URL do botão",
+                        "name": "url_do_botao",
+                        "type": "url",
+                        "instructions": "Insira URL do botão",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef0b90bf09",
+                "label": "Espaço Físico",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cff7d7824bb",
+                "label": "Espaço Físico",
+                "name": "espaco_fisico",
+                "type": "group",
+                "instructions": "Os campos da aba de espaço físico",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cff8c8824c1",
+                        "label": "Lista título descrição",
+                        "name": "lista_titulo_descricao",
+                        "type": "repeater",
+                        "instructions": "Lista de título e descrição",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "block",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60cff7d7824bc",
+                                "label": "Título",
+                                "name": "titulo",
+                                "type": "text",
+                                "instructions": "Insira o título da aba",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60cff7d7824bd",
+                                "label": "Descrição",
+                                "name": "descricao",
+                                "type": "textarea",
+                                "instructions": "Insira a descrição da aba de acervo",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "maxlength": "",
+                                "rows": "",
+                                "new_lines": "br"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef24cac1e1",
+                "label": "Informatização",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60cf79b2cf029",
+                "label": "Informatização",
+                "name": "informatizacao",
+                "type": "group",
+                "instructions": "Os campos da aba de informatização",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60cf79b3cf02a",
+                        "label": "Título",
+                        "name": "titulo",
+                        "type": "text",
+                        "instructions": "Insira o título da aba",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60cf79b3cf02b",
+                        "label": "Descrição",
+                        "name": "descricao",
+                        "type": "textarea",
+                        "instructions": "Insira a descrição da aba",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "maxlength": "",
+                        "rows": "",
+                        "new_lines": "br"
+                    },
+                    {
+                        "key": "field_60cf79b3cf02c",
+                        "label": "Texto do botão",
+                        "name": "texto_do_botao",
+                        "type": "text",
+                        "instructions": "Insira o texto do botão",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60cf79b3cf02d",
+                        "label": "URL do botão",
+                        "name": "url_do_botao",
+                        "type": "url",
+                        "instructions": "Insira URL do botão",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef25bac1e2",
+                "label": "Normas e Procedimentos",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60d09c57a6ac7",
+                "label": "Normas e Procedimentos",
+                "name": "normas_e_procedimentos",
+                "type": "group",
+                "instructions": "Os campos da aba de serviços oferecidos",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60d09c57a6ac8",
+                        "label": "Título",
+                        "name": "titulo",
+                        "type": "text",
+                        "instructions": "Insira o título da seção da aba",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60d0c20a5e16d",
+                        "label": "Subtítulo Empréstimo",
+                        "name": "subtitulo_emprestimo",
+                        "type": "text",
+                        "instructions": "Insira o subtítulo de empréstimo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60d0c22e5e16e",
+                        "label": "Descrição Empréstimo",
+                        "name": "descricao_emprestimo",
+                        "type": "textarea",
+                        "instructions": "Insira a descrição de empréstimo",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "maxlength": "",
+                        "rows": "",
+                        "new_lines": "br"
+                    },
+                    {
+                        "key": "field_60d0ae3f68123",
+                        "label": "Tabelas",
+                        "name": "tabelas",
+                        "type": "group",
+                        "instructions": "Campos referentes as tabelas",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_60d0ae5f68124",
+                                "label": "Listagem Tabelas",
+                                "name": "listagem_tabelas",
+                                "type": "repeater",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "collapsed": "",
+                                "min": 0,
+                                "max": 0,
+                                "layout": "table",
+                                "button_label": "",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_60d0af2b68125",
+                                        "label": "Lista Conteúdo Linha",
+                                        "name": "lista_conteudo_linha",
+                                        "type": "repeater",
+                                        "instructions": "Campos referentes a cada linha de conteúdo",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "collapsed": "",
+                                        "min": 0,
+                                        "max": 0,
+                                        "layout": "table",
+                                        "button_label": "",
+                                        "sub_fields": [
+                                            {
+                                                "key": "field_60d0af5e68126",
+                                                "label": "Tipo de Conteúdo",
+                                                "name": "tipo_de_conteudo",
+                                                "type": "select",
+                                                "instructions": "Escolha o tipo de conteúdo da tabela",
+                                                "required": 0,
+                                                "conditional_logic": 0,
+                                                "wrapper": {
+                                                    "width": "",
+                                                    "class": "",
+                                                    "id": ""
+                                                },
+                                                "choices": {
+                                                    "titulo": "Título da Tabela",
+                                                    "corpo": "Corpo da Tabela"
+                                                },
+                                                "default_value": false,
+                                                "allow_null": 0,
+                                                "multiple": 0,
+                                                "ui": 0,
+                                                "return_format": "value",
+                                                "ajax": 0,
+                                                "placeholder": ""
+                                            },
+                                            {
+                                                "key": "field_60d0b01668127",
+                                                "label": "Lista linha tabela",
+                                                "name": "lista_linha_tabela",
+                                                "type": "repeater",
+                                                "instructions": "Campos referentes a cada linha da tabela",
+                                                "required": 0,
+                                                "conditional_logic": [
+                                                    [
+                                                        {
+                                                            "field": "field_60d0af5e68126",
+                                                            "operator": "==",
+                                                            "value": "titulo"
+                                                        }
+                                                    ]
+                                                ],
+                                                "wrapper": {
+                                                    "width": "",
+                                                    "class": "",
+                                                    "id": ""
+                                                },
+                                                "collapsed": "",
+                                                "min": 0,
+                                                "max": 0,
+                                                "layout": "table",
+                                                "button_label": "",
+                                                "sub_fields": [
+                                                    {
+                                                        "key": "field_60d0b0b468128",
+                                                        "label": "Título",
+                                                        "name": "titulo",
+                                                        "type": "text",
+                                                        "instructions": "Insira o título da coluna da tabela",
+                                                        "required": 0,
+                                                        "conditional_logic": [
+                                                            [
+                                                                {
+                                                                    "field": "field_60d0af5e68126",
+                                                                    "operator": "==",
+                                                                    "value": "titulo"
+                                                                }
+                                                            ]
+                                                        ],
+                                                        "wrapper": {
+                                                            "width": "",
+                                                            "class": "",
+                                                            "id": ""
+                                                        },
+                                                        "default_value": "",
+                                                        "placeholder": "",
+                                                        "prepend": "",
+                                                        "append": "",
+                                                        "maxlength": ""
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "key": "field_60d0b1a9de883",
+                                                "label": "Lista linha tabela corpo",
+                                                "name": "lista_linha_tabela_corpo",
+                                                "type": "repeater",
+                                                "instructions": "Campos referentes a cada linha do corpo da tabela",
+                                                "required": 0,
+                                                "conditional_logic": [
+                                                    [
+                                                        {
+                                                            "field": "field_60d0af5e68126",
+                                                            "operator": "==",
+                                                            "value": "corpo"
+                                                        }
+                                                    ]
+                                                ],
+                                                "wrapper": {
+                                                    "width": "",
+                                                    "class": "",
+                                                    "id": ""
+                                                },
+                                                "collapsed": "",
+                                                "min": 0,
+                                                "max": 0,
+                                                "layout": "table",
+                                                "button_label": "",
+                                                "sub_fields": [
+                                                    {
+                                                        "key": "field_60d0b291de884",
+                                                        "label": "Texto corpo",
+                                                        "name": "texto_corpo",
+                                                        "type": "text",
+                                                        "instructions": "Insira o texto do corpo da tabela",
+                                                        "required": 0,
+                                                        "conditional_logic": [
+                                                            [
+                                                                {
+                                                                    "field": "field_60d0af5e68126",
+                                                                    "operator": "==",
+                                                                    "value": "corpo"
+                                                                }
+                                                            ]
+                                                        ],
+                                                        "wrapper": {
+                                                            "width": "",
+                                                            "class": "",
+                                                            "id": ""
+                                                        },
+                                                        "default_value": "",
+                                                        "placeholder": "",
+                                                        "prepend": "",
+                                                        "append": "",
+                                                        "maxlength": ""
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_60d0c2685e16f",
+                        "label": "Descrição Empréstimo Atenção",
+                        "name": "descricao_emprestimo_atencao",
+                        "type": "wysiwyg",
+                        "instructions": "Insira a descrição das regras de empréstimos",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "tabs": "all",
+                        "toolbar": "full",
+                        "media_upload": 1,
+                        "delay": 0
+                    },
+                    {
+                        "key": "field_60d09c57a6ac9",
+                        "label": "Lista subtítulo descrição",
+                        "name": "lista_subtitulo_descricao",
+                        "type": "repeater",
+                        "instructions": "Lista de título e descrição",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "block",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60d09c57a6aca",
+                                "label": "Subtítulo",
+                                "name": "subtitulo",
+                                "type": "text",
+                                "instructions": "Insira o título da aba",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60d09c57a6acb",
+                                "label": "Descrição",
+                                "name": "descricao",
+                                "type": "wysiwyg",
+                                "instructions": "Insira a descrição da aba",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef26cac1e3",
+                "label": "Orientações Gerais",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60d001972c049",
+                "label": "Orientações Gerais",
+                "name": "orientacoes_gerais",
+                "type": "group",
+                "instructions": "Os campos da aba de orientações gerais",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60d001972c04b",
+                        "label": "Título",
+                        "name": "titulo",
+                        "type": "text",
+                        "instructions": "Insira o título da aba",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60d001972c04a",
+                        "label": "Lista título descrição",
+                        "name": "lista_titulo_descricao",
+                        "type": "repeater",
+                        "instructions": "Lista de título e descrição",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "block",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60d001972c04c",
+                                "label": "Descrição",
+                                "name": "descricao",
+                                "type": "wysiwyg",
+                                "instructions": "Insira a descrição da aba de orientações gerais",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_60cef282ac1e4",
+                "label": "Serviços Oferecidos",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0
+            },
+            {
+                "key": "field_60d0092c0ed1f",
+                "label": "Serviços Oferecidos",
+                "name": "servicos_oferecidos",
+                "type": "group",
+                "instructions": "Os campos da aba de serviços oferecidos",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_60d00a69e3166",
+                        "label": "Título",
+                        "name": "titulo",
+                        "type": "text",
+                        "instructions": "Insira o título da seção da aba",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_60d0092c0ed20",
+                        "label": "Lista subtítulo descrição",
+                        "name": "lista_subtitulo_descricao",
+                        "type": "repeater",
+                        "instructions": "Lista de título e descrição",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "block",
+                        "button_label": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_60d0092c0ed21",
+                                "label": "Subtítulo",
+                                "name": "subtitulo",
+                                "type": "text",
+                                "instructions": "Insira o título da aba",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_60d0092c0ed22",
+                                "label": "Descrição",
+                                "name": "descricao",
+                                "type": "wysiwyg",
+                                "instructions": "Insira a descrição da aba",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "delay": 0
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-biblioteca.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content"
+        ],
+        "active": true,
+        "description": ""
+    }
+]

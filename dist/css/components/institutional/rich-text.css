@@ -1,0 +1,108 @@
+.page--institutional-v2 .institutional-rich-text .institutional-prose {
+    margin-inline: auto;
+}
+
+.page--institutional-v2 .institutional-rich-text__content {
+    min-width: 0;
+}
+
+.page--institutional-v2 .institutional-rich-text__content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Alinhamentos padrao do editor WordPress / ACF WYSIWYG. */
+.page--institutional-v2 .institutional-rich-text__content img.aligncenter,
+.page--institutional-v2 .institutional-rich-text__content figure.aligncenter,
+.page--institutional-v2 .institutional-rich-text__content .wp-caption.aligncenter {
+    display: block;
+    margin: 28px auto;
+}
+
+.page--institutional-v2 .institutional-rich-text__content img.alignleft,
+.page--institutional-v2 .institutional-rich-text__content figure.alignleft,
+.page--institutional-v2 .institutional-rich-text__content .wp-caption.alignleft {
+    float: left;
+    margin: 8px 28px 20px 0;
+}
+
+.page--institutional-v2 .institutional-rich-text__content img.alignright,
+.page--institutional-v2 .institutional-rich-text__content figure.alignright,
+.page--institutional-v2 .institutional-rich-text__content .wp-caption.alignright {
+    float: right;
+    margin: 8px 0 20px 28px;
+}
+
+/*
+ * No ACF/TinyMCE algumas imagens isoladas chegam ao front com alignnone,
+ * mesmo quando a composicao editorial pretendida e centralizada.
+ * Para imagens que sao o unico conteudo do paragrafo, o padrao institucional
+ * passa a ser centralizado. alignleft/alignright continuam sobrescrevendo isso.
+ */
+.page--institutional-v2 .institutional-rich-text__content p > img.alignnone:only-child {
+    display: block;
+    margin: 28px auto;
+}
+
+/* Tambem respeita alinhamento aplicado no elemento pai pelo editor. */
+.page--institutional-v2 .institutional-rich-text__content [style*="text-align: center"] > img,
+.page--institutional-v2 .institutional-rich-text__content [style*="text-align:center"] > img {
+    display: block;
+    margin-inline: auto;
+}
+
+.page--institutional-v2 .institutional-rich-text__content [style*="text-align: right"] > img,
+.page--institutional-v2 .institutional-rich-text__content [style*="text-align:right"] > img {
+    display: block;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.page--institutional-v2 .institutional-rich-text__content .wp-caption {
+    max-width: 100%;
+}
+
+.page--institutional-v2 .institutional-rich-text__content .wp-caption img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.page--institutional-v2 .institutional-rich-text__content .wp-caption-text {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--uj-institutional-muted, #627481);
+}
+
+.page--institutional-v2 .institutional-rich-text__content ul,
+.page--institutional-v2 .institutional-rich-text__content ol {
+    margin: 18px 0 0 22px;
+}
+
+.page--institutional-v2 .institutional-rich-text__content ul {
+    list-style: disc;
+}
+
+.page--institutional-v2 .institutional-rich-text__content ol {
+    list-style: decimal;
+}
+
+.page--institutional-v2 .institutional-rich-text__content::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+@media (max-width: 699px) {
+    .page--institutional-v2 .institutional-rich-text__content img.alignleft,
+    .page--institutional-v2 .institutional-rich-text__content img.alignright,
+    .page--institutional-v2 .institutional-rich-text__content figure.alignleft,
+    .page--institutional-v2 .institutional-rich-text__content figure.alignright,
+    .page--institutional-v2 .institutional-rich-text__content .wp-caption.alignleft,
+    .page--institutional-v2 .institutional-rich-text__content .wp-caption.alignright {
+        float: none;
+        display: block;
+        margin: 24px auto;
+    }
+}
