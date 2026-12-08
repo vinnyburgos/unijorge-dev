@@ -564,7 +564,17 @@
       </ul>
     </div>
   </div>
-  <div class="footer__menus" style="background-color: white;display:block;padding:0.5rem 0;">
+
+
+<!-- RESPONSABILIDADE SOCIAL -->
+<?php
+  // Exibe os selos SOMENTE nestas páginas (slug). Para adicionar outra, separe por vírgula.
+  // Ex.: array( 'responsabilidade-social', 'sobre' )
+  $uj_seals_pages = array( 'responsabilidade-social' );
+
+  if ( is_page( $uj_seals_pages ) ) :
+?>
+  <div class="footer__menus" id="responsabilidade_social" style="background-color: white;display:block;padding:0.5rem 0;">
     <div class="footer__menus__menu footer__menus__menu__1">
       <h5 class="footer__menus__menu__title" style="text-align: center;padding-top: 15px;padding-bottom: 0;">
         SELOS DE RESPONSABILIDADE SOCIAL:
@@ -596,11 +606,14 @@
           </li>
         </ul>
       </div>
-      </li>
-      </ul>
     </div>
   </div>
-  </div>
+  <style>.footer__menus__menu__list--flex ul:first-child {margin: 0 auto !important;}
+    .footer__menus__menu__list--two.footer-seals > .footer-seals__item {display: flex !important;}</style>
+<?php endif; ?>
+<!-- RESPONSABILIDADE SOCIAL -->
+
+
   <div class="footer__contact">
     <div class="footer__contact__colaborador__rh">
       <p class="footer__contact__colaborador__text">

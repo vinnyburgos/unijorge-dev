@@ -101,7 +101,7 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
     if (/(^|\s)menu__title(\s|$)/.test(c)) return false;
     if (/^H[1-6]$/.test(el.tagName)) return true;
     if (el.getAttribute && el.getAttribute("role") === "heading") return true;
-    return /(^|\s)(elementor-heading-title|entry-title|page-title|post-title|wp-block-heading|subtitle|sub-title|titulo|uk-heading|slide-heading|banner-title|section-title|site-title|widget-title|boxes__title|box__title|box__subtitle|list__title|campus__title|campus__name|testimony__text|simulation__title|info__title|registration__title|form__title|accordion__title|admission__title|admission__subtab|cta-tests__title|cta-tests__subtitle|facilities__title|facilities__subtitle|course-name|title-section)(\s|$)/i.test(c);
+    return /(^|\s)(elementor-heading-title|entry-title|page-title|post-title|wp-block-heading|subtitle|sub-title|titulo|uk-heading|slide-heading|banner-title|section-title|site-title|widget-title|boxes__title|box__title|box__subtitle|list__title|campus__title|campus__name|testimony__text|simulation__title|info__title|registration__title|form__title|accordion__title|admission__title|admission__subtab|cta-tests__title|cta-tests__subtitle|facilities__title|facilities__subtitle|course-name|title-section|footer-seals__text)(\s|$)/i.test(c);
   }
 
   function fonteAtual(el) {
@@ -149,7 +149,7 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
       var s = partes[i];
       if (/button|btn|input|textarea|select|placeholder/i.test(s)) return false;
       if (/menu__title/i.test(s)) return false;
-      if (!/h[1-6]|heading-title|entry-title|page-title|post-title|wp-block-heading|subtitle|sub-title|titulo|uk-heading|slide-heading|banner-title|section-title|site-title|widget-title|boxes__title|box__title|box__subtitle|list__title|campus__title|campus__name|testimony__text|simulation__title|info__title|registration__title|form__title|accordion__title|admission__title|admission__subtab|cta-tests__title|cta-tests__subtitle|facilities__title|facilities__subtitle|course-name|title-section/i.test(s)) return false;
+      if (!/h[1-6]|heading-title|entry-title|page-title|post-title|wp-block-heading|subtitle|sub-title|titulo|uk-heading|slide-heading|banner-title|section-title|site-title|widget-title|boxes__title|box__title|box__subtitle|list__title|campus__title|campus__name|testimony__text|simulation__title|info__title|registration__title|form__title|accordion__title|admission__title|admission__subtab|cta-tests__title|cta-tests__subtitle|facilities__title|facilities__subtitle|course-name|title-section|footer-seals__text/i.test(s)) return false;
     }
     return true;
   }
@@ -228,7 +228,7 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
       '--e-global-typography-accent-font-family:"univers-next-pro"!important;',
       '}',
       'body,p,li,td,th,label,figcaption,.box__text,.info__description,.sliders__slide__content__description,.campus__text,.accordion__text{font-family:"univers-next-pro"!important;font-weight:400}',
-      'h1,h2,h3,h4,h5,h6,.boxes__title,.box__title,.box__subtitle,.list__title,.campus__title,.campus__name,.testimony__text,.simulation__title,.info__title,.registration__title,.form__title,.accordion__title,.admission__title,.admission__subtab,.cta-tests__title,.cta-tests__subtitle,.facilities__title,.facilities__subtitle,.course-name,.title-section,.elementor-heading-title,.entry-title{font-family:"bebas-neue-pro"!important;font-weight:400!important;letter-spacing:.03em;line-height:1.08!important}',
+      'h1,h2,h3,h4,h5,h6,.boxes__title,.box__title,.box__subtitle,.list__title,.campus__title,.campus__name,.testimony__text,.simulation__title,.info__title,.registration__title,.form__title,.accordion__title,.admission__title,.admission__subtab,.cta-tests__title,.cta-tests__subtitle,.facilities__title,.facilities__subtitle,.course-name,.title-section,.footer-seals__text,.elementor-heading-title,.entry-title{font-family:"bebas-neue-pro"!important;font-weight:400!important;letter-spacing:.03em;line-height:1.08!important}',
       '.btn,button,.facilities__button,.sliders__slide__content__link,input,textarea,select{font-family:"univers-next-pro"!important;font-weight:400!important}',
       '.header__menu .menu__boxes .boxes__title,p.box__title{font-weight:400!important;line-height:1.2!important;margin-right:0px!important}',
       '.header__menu .menu__boxes .box{padding:12px 14px!important;height:auto!important}',
