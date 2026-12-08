@@ -1,0 +1,732 @@
+$(document).ready(function () {
+  // BASES
+  var json_base = WPURLS.urlTheme + "/simulador/convenio/base/tabela.php";
+  var json_consulta = WPURLS.urlTheme + "/simulador/convenio/base/consulta.php";
+  console.log(json_base);
+  // JAVASCRIPT DE CONTEÚDO
+  $("#turno").change(function () {
+    var modal = $('#modal').val();
+    var tipo = $('#tipo').val();
+    var turno = $('#turno').val();
+    var campus = $('#campus').val();
+    // console.log(modal + " " + tipo + " " + turno + " " + campus);
+    if (tipo == tipo) {
+      $.getJSON(json_base, {
+        turno: turno,
+        modal: modal,
+        tipo: tipo,
+        campus: campus
+      }, function (j) {
+        //console.log(objCurso);
+        var objCurso = j;
+        var options = "<option value=''>" + $('#curso').children('option:first-child').text() + "</option>";
+        $.each(objCurso, function (i, e) {
+          options += '<option value="' + e.idsistema + ";" + e.curso + ";" + e.tipoOp + ";" + e.id + '">' + e.curso + '</option>';
+        });
+        $('#curso').html(options);
+      });
+    }
+  });
+
+  // DESCUBRA
+  $("#descubra").click(function () {
+    //$('html,body').animate({
+    //  scrollTop: 0
+    //}, 'slow');
+    var larguraTela = window.innerWidth;
+    // console.log(larguraTela);
+    // mudando banner
+    if (larguraTela <= 768) {
+      /*$(".banner").css("background-image", "url(img/banner_mobile.jpg)");*/
+    } else {
+      // $(".banner").css("background-image", "url(img/banner2.jpg)");
+    }
+    // validadores
+    var cpfvalido = $("#cpf").hasClass('valid');
+    var celvalido = $("#celular").hasClass('valid');
+    var emailvalido = $("#email").hasClass('valid');
+    var nomeValido = $("#nome").hasClass('valid');
+    if (cpfvalido == true && celvalido == true && emailvalido == true && nomeValido == true) {
+      // DADOS VESTIBULAR
+      var curso = $('#curso').val();
+      var modal = $('#modal').val();
+      var tipo = $('#tipo').val();
+      var splitCurso = curso.split(";");
+      var idCRM = splitCurso[0];
+      idCRM = idCRM.replace('_', '.');
+
+      var nomeCurso = splitCurso[1];
+      var tipoOp = splitCurso[2];
+      var idCurso = splitCurso[3];
+
+      /*
+      
+                  if (tipo == "grad") {
+                      if (modal == "presencial") {
+                          idCRM = "01." + idCRM;
+                      } else if (modal == "virtual") {
+                          idCRM = "03." + idCRM;
+                      } else if (modal == "Semipresencial") {
+                          idCRM = "01." + idCRM;
+                      }
+                  } else if (tipo == "pos") {
+                      if (modal == "presencial") {
+                          idCRM = "02." + idCRM;
+                      } else if (modal == "virtual") {
+                          idCRM = "07." + idCRM;
+                      }
+                  }
+      */
+
+
+      //console.log("idCRM: " + idCRM + " Nome: " + nomeCurso + " Tipo: " + tipoOp + " IdCurso: " + idCurso);
+
+
+      var campus = $('#campus').val();
+      var forma = $('#forma').val();
+      var campanha = $('#campanha').val();
+      var tipoCampanha = $('#tipoCampanha').val();
+      var turno = $('#turno').val();
+      var origem = $('#origem').val();
+      // DADOS LEADS
+      var nome = $('#nome').val();
+      var cpf = $('#cpf').val();
+      var email = $("#email").val();
+      var cel = $('#celular').val();
+      var empresa = $('#empresa').val();
+      // dados analitycs
+      var landingSource = $('#landingSource').val();
+      var landingMedium = $('#landingMedium').val();
+      var landingTerm = $('#landingTerm').val();
+      var landingContent = $('#landingContent').val();
+      var landingIP = $('#landingIP').val();
+      //INFO DE enem
+      if (tipo == "grad" && (forma == "UOV" || forma == "UOV_O") && modal == "presencial" || tipo == "grad" && forma == "EN" && modal == "presencial") {
+        fraseEnem = "<p><strong>Atenção:</strong> Oferta válida somente para inscrições nesta semana. O desconto será válido apenas para o curso, o campus, o turno e a forma de ingresso selecionados no simulador, e caso o aluno mantenha o CR igual ou superior a 6 durante todo o curso. Se tiver dúvidas, use o chat do nosso site, o <a href='https://api.whatsapp.com/send?phone=552125748888&' >WhatsApp</a> ou ligue para 21 2574-8888.</p>";
+      } else if (modal == "virtual" && forma == "EN") {
+        fraseEnem = "<p><strong>Atenção:</strong> Oferta válida somente para inscrições nesta semana. O desconto será válido apenas para o curso, o campus, o turno e a forma de ingresso selecionados no simulador, e caso o aluno mantenha o CR igual ou superior a 6 durante todo o curso. Se tiver dúvidas, use o chat do nosso site, o <a href='https://api.whatsapp.com/send?phone=552125748888&' >WhatsApp</a> ou ligue para 21 2574-8888.</p>";
+      } else {
+        fraseEnem = "<p><strong>Atenção:</strong> Oferta válida somente para inscrições nesta semana. O desconto será válido apenas para o curso, o campus, o turno e a forma de ingresso selecionados no simulador, e caso o aluno mantenha o CR igual ou superior a 6 durante todo o curso. Se tiver dúvidas, use o chat do nosso site, o <a href='https://api.whatsapp.com/send?phone=552125748888&' >WhatsApp</a> ou ligue para 21 2574-8888.</p>";
+      }
+      // if (tipo == "grad" && forma == "UOV" && modal == "presencial" || tipo == "grad" && forma == "EN" && modal == "presencial") {
+      //     fraseEnem = "<p>Isenção total da segunda cota da semestralidade; válida apenas para matrículas nesta semana. Consulte as datas de vencimento das parcelas do semestre pelo chat do nosso site ou por um destes e-mails:admissaocabofrio@uva.br,admissaotijuca@uva.br,  admissaobarra@uva.br. Atenção: o desconto será válido apenas para o curso, o campus e a forma de ingresso selecionados no simulador, e caso o aluno mantenha o CR igual ou superior a 6.</p>";
+      // }else if(modal == "virtual" && forma=="EN"){
+      //   fraseEnem = "<p>Desconto válido somente para CR igual ou superior a 6, curso, campus,turno e forma de ingresso escolhidos, e para matrículas realizadas até a próxima semana.</p><p class='bold'>* Nota do ENEM mínima de 350 pts.</p>";
+      // } else {
+      //   fraseEnem = "<p>Desconto válido somente para CR igual ou superior a 6, curso, campus, turno e forma de ingresso escolhidos, e para matrículas realizadas até a próxima semana. Consulte as datas de vencimento das parcelas do semestre pelo chat do nosso site ou por um destes e-mails: admissaocabofrio@uva.br, admissaotijuca@uva.br, admissaobarra@uva.br</p>";
+      // }
+      // CONDIÇÃO QUE VERIFICA SE OS CAMPOS ESTÃO VAZIOS
+
+
+      /* HERE 02/08/2021 */
+      if (nome != "" && cpf != "" && email != "" & cel != "" && idCurso && forma != "" && campus) {
+
+        $("#simulador-simule").hide(5);
+        $("#resultado").show(5);
+
+        // condicion para cambio de estilos segun pregrado y presencial
+        /*$("section.banner").removeClass('grado-presencial grado-distancia posgrado');
+        if (tipo == "grad" && modal == "presencial") {
+
+            $("section.banner").addClass('grado-presencial');
+            $("img.image_dynamic").hide();
+            $("img#campanhaBanner-grad-pres").show();
+            $("img.campanhaLogo").attr("src","img/logoUVA-grad-pres.png");
+
+        }*/
+
+        // condicion para cambio de estilos segun pregrado y distancia
+        /*if (tipo == "grad" && modal == "virtual") {
+
+            $("section.banner").addClass('grado-distancia');
+            $("img.image_dynamic").hide();
+            $("img#campanhaBanner-grad-virtual").show();
+            $("img.campanhaLogo").attr("src","img/logoUVA-grad-dist.png");
+
+        }*/
+
+        // condicion para cambio de estilos segun pregrado y distancia
+        /*if (tipo == "pos") {
+
+            $("section.banner").addClass('posgrado');
+            $("img.image_dynamic").hide();
+            $("img.campanhaLogo").hide();
+
+        }*/
+
+        // ENVIAR DATA-SEND
+        enviarAnalytics(modal, nomeCurso, tipo, forma);
+        // SALVANDO DADOS VIA POST COM AJAX
+        // var dados = 'campanha=' + campanha + '&landingSource=' + landingSource + '&landingMedium=' + landingMedium + '&landingTerm=' + landingTerm + '&landingContent=' + landingContent + '&landingIP=' + landingIP + '&tipo=' + tipo + '&modal=' + modal + '&tipoOp=' + tipoOp + '&turno=' + turno + '&campus=' + campus + '&curso=' + idCRM + '&origem=' + origem + '&forma=' + forma + '&nome=' + nome + '&email=' + email + '&cpf=' + cpf + '&celular=' + cel +'';
+        var dados = 'campanha=' + campanha + '&landingSource=' + landingSource + '&landingMedium=' + landingMedium + '&landingTerm=' + landingTerm + '&landingContent=' + landingContent + '&landingIP=' + landingIP + '&tipo=' + tipo + '&modal=' + modal + '&tipoOp=' + tipoOp + '&turno=' + turno + '&campus=' + campus + '&curso=' + idCRM + '&origem=' + origem + '&forma=' + forma + '&nome=' + nome + '&email=' + email + '&cpf=' + cpf + '&celular=' + cel + '&empresa=' + empresa + '';
+        console.log(dados);
+        // SALVANDO DADOS VIA AJAX
+        $.ajax({
+          type: "POST",
+          url: WPURLS.urlTheme + "/simulador/tradicional/control/controlLeads.php",
+          data: dados
+        });
+      } else {
+        alert("Favor preencher todos os campos corretamente.");
+      }
+
+      // LINK PARA O FORMULÁRIO PEDRO
+      // var formpath = "http://www5.uva.br/Captacao/";
+      // homologacao
+      // var formpath = "http://dsrvwww4/captacao/";
+      // var path;
+      // var path2 = "";
+      // var semestre;
+      // var codFaculdade;
+      // if (tipo == "grad") {
+      //   if (modal == "presencial") {
+      //     semestre = "2018/2";
+      //     codFaculdade = "18";
+      //     if (forma == "PA" || forma == "UOV") {
+      //       path = "Inscricao/";
+      //     } else if (forma == "TE") {
+      //       path = "Transferencia/"
+      //       path2 = "&Transferencia=T"
+      //     } else if (forma == "PD") {
+      //       path = "Transferencia/"
+      //       path2 = "&Transferencia=P"
+      //     } else if (forma == "EN") {
+      //       path = "Enem/";
+      //     }
+      //   } else if (modal == "virtual") {
+      //     semestre = "2018/2";
+      //     codFaculdade = "0";
+      //     if (forma == "PA" || forma == "UOV") {
+      //       path = "InscricaoEad/";
+      //     } else if (forma == "TE") {
+      //       path = "TransferenciaEAD/"
+      //       path2 = "&Transferencia=T"
+      //     } else if (forma == "PD") {
+      //       path = "TransferenciaEAD/"
+      //       path2 = "&Transferencia=P"
+      //     } else if (forma == "EN") {
+      //       path = "EnemEad/";
+      //     }
+      //   } else if (modal == "Semipresencial") {
+      //     semestre = "2018/1";
+      //     codFaculdade = "19";
+      //     if (forma == "PA" || forma == "UOV") {
+      //       path = "Inscricao/";
+      //     } else if (forma == "TE") {
+      //       path = "Transferencia/"
+      //       path2 = "&Transferencia=T"
+      //     } else if (forma == "PD") {
+      //       path = "Transferencia/"
+      //       path2 = "&Transferencia=P"
+      //     } else if (forma == "EN") {
+      //       path = "Enem/";
+      //     }
+      //   }
+      // } else if (tipo == "pos") {
+      //   semestre = "2018/0";
+      //   if (modal == "presencial") {
+      //     path = "posgraduacao/";
+      //   } else if (modal == "virtual") {
+      //     path = "posgraduacaoead/";
+      //     path2 = "&tipoPos=Nacional";
+      //   }
+      // }
+      // Nuevo link para formulario
+      //var formpath = "https://www.uva.br/inscricao/";
+      var formpath = "https://web.unijorge.edu.br/ProcessoSeletivoSimplificado?tipo_ingresso=";
+      var pathComplemento;
+      var link2;
+      if (tipo == "grad") {
+        if (forma == "UOV" || forma == "UOV_O") {
+          pathComplemento = "Vestibular";
+        } if (forma == "UOV_O") {
+          pathComplemento = "Vestibular";
+        } else if (forma == "TE") {
+          pathComplemento = "TransfExterna";
+        } else if (forma == "PD") {
+          pathComplemento = "Outros";
+        } else if (forma == "EN") {
+          pathComplemento = "ENEM";
+        }
+      } else if (tipo == "pos") {
+        pathComplemento = "SelecaoPos";
+      }
+      if (modal == modal) {
+        $.getJSON(json_consulta, {
+          idCurso: idCurso
+        }, function (j) {
+          var objConsulta = j;
+          var formaIngresso = $("#forma").val();
+          formaIngresso = nomeForma(formaIngresso);
+
+          
+          
+          var valoresDesconto = "valor" + formaIngresso;
+          if( formaIngresso == 'SL' ){
+            valoresDesconto = "valorportador";
+          }
+
+          var resultado = "<div'>" + $('#desconto').children('option:first-child').text() + "</div>";
+          var link;
+          $.each(objConsulta, function (i, e) {
+            // PEGANDO O ID UNIVERSUS NA BASE
+            var idCurso = e['idsistema'];
+            // definindo frases
+            var frase1
+            // frases
+            if (forma == "PA" || forma == "UOV" || forma == "UOV_O") {
+              frase1 = '<p class=\"resultado-topo\">Com a sua aprovação no vestibular, você pode estudar';
+            } else if (forma == "TE") {
+              frase1 = '<p class=\"resultado-topo\">Você pode fazer sua transferência para a Unijorge e estudar';
+            } else if (forma == "EN") {
+              frase1 = '<p class=\"resultado-topo\">Você pode usar sua nota do Enem e estudar ';
+            } else if (forma == "PD") {
+              frase1 = "<p class=\"resultado-topo\">Você pode fazer sua segunda graduação em";
+            } else if (forma == "SL") {
+              frase1 = "<p class=\"resultado-topo\">Você pode fazer sua segunda Licenciatura em";
+            }
+
+            if (tipo == "pos") {
+              frase1 = "<p class=\"resultado-topo\">Você pode fazer sua pós-graduação em ";
+            }
+
+            //alert('modal');
+
+            /* HERE LIVE */
+            if (tipo == "pos" && modal == "live learning") {
+              frase1 = "<p class=\"resultado-topo\">Você pode fazer sua Pós-Graduação Live Learning em ";
+            }
+
+
+            /* HERE LIVE EXT */
+            if (tipo == "exten" && modal == "live learning") {
+              frase1 = "<p class=\"resultado-topo\">Você pode fazer seu Curso de Extensão Live Learning em ";
+            }
+
+
+            // NOMEANDO DADOS DE ACORDO COM AS IDS DO SISTEMA
+            var nomeCampus = ''; //nomeCampus(modal, tipo, e['campus']);
+            var nomeTurno = ''; //nomeTurno(modal, tipo, e['turno']);
+            var forma1 = nomeForma(forma);
+
+            //var formaMail = nomeFormaEmail(forma);
+
+            function nomeForma(forma) {
+              switch (forma) {
+                case "UOV":
+                  forma = "agendado";
+                  break;
+                case "UOV_O":
+                  forma = "agendado";
+                  break;
+                case "TE":
+                  forma = "transferencia";
+                  break;
+                case "PD":
+                  forma = "portador";
+                  break;
+                  case "SL":
+                forma = "portador";
+                break;
+
+                case "EN":
+                  forma = "enem";
+                  break;
+                case "PA":
+                  forma = "agendado";
+                  break;
+                default:
+              }
+              return forma;
+            }
+
+            //function nomeFormaEmail(forma) {
+            //  switch (forma) {
+            //    case "UOV":
+            //      forma = "Vestibular Presencial";
+            //      break;
+            //    case "UOV_O":
+            //      forma = "Vestibular Online";
+            //      break;
+            //    case "UCA":
+            //      forma = "Vestibular Online";
+            //      break;
+            //    case "TE":
+            //      forma = "transferência";
+            //      break;
+            //    case "PD":
+            //      forma = "segunda graduação";
+            //      break;
+            //    case "EN":
+            //      forma = "ENEM";
+            //      break;
+            //    case "PA":
+            //      forma = "vestibular agendado";
+            //      break;
+            //    default:
+            //  }
+            //  return forma;
+            //}
+
+            //function nomeCampus(modal, tipo, campus) {
+            //  return true;
+            //}
+
+            //function nomeTurno(modal, tipo, turno) {
+            //  if (tipo == "grad") {
+            //    if (modal == "presencial") {
+            //      switch (turno) {
+            //        case '1':
+            //          turno = 'manhã';
+            //          break;
+            //        case '3':
+            //          turno = "noite";
+            //          break;
+            //        case '4':
+            //          turno = "integral";
+            //        default:
+            //      }
+            //    } else if (modal == "virtual") {
+            //      switch (turno) {
+            //        case '6':
+            //          turno = "virtual";
+            //          break;
+            //        default:
+            //      }
+            //    } else if (modal == "MIX") {
+            //      switch (turno) {
+            //        case '6':
+            //          turno = "virtual";
+            //          break;
+            //        default:
+            //      }
+            //    }
+            //  } else if (tipo == "pos") {
+            //    if (modal == "presencial" || modal == "virtual") {
+            //      switch (turno) {
+            //        case '4':
+            //          turno = "integral";
+            //          break;
+            //        case '6':
+            //          turno = "virtual";
+            //          break;
+            //        case '3':
+            //          turno = "noite";
+            //          break;
+            //        default:
+            //      }
+            //    }
+            //  }
+            //  return turno;
+            //}
+
+
+            /*IMPLEMENTAÇÃO DO DATALAYER DO ANALYTICS DO LAB - PEDRO - 13/09/2017 */
+            function enviarAnalytics(modal, idCurso, tipo, forma) {
+
+              switch (forma) {
+                case "UOV":
+                  forma = "Vestibular";
+                  break;
+                case "UOV_O":
+                  forma = "Vestibular_online";
+                  break;
+                case "TE":
+                  forma = "Transferencia";
+                  break;
+                case "PD":
+                  forma = "Portador-diploma";
+                  break;
+                  case "SL":
+                forma = "Segunda Licenciatura";
+                break;
+
+                case "EN":
+                  forma = "ENEM";
+                  break;
+                case "PA":
+                  forma = "Vestibular Agendado";
+                  break;
+                default:
+              }
+
+              var guid = new Date().getUTCMilliseconds();
+
+              dataLayer.push({
+                "event": "DATA_SEND",
+                "modalidad": modal,
+                "programa": idCurso,
+                "type": tipo,
+                "ingresso": forma + "-simulador"
+              });
+
+              console.log('disparou data_send');
+            }
+
+            var turnos = [];
+            turnos[0] = "Manhã";
+            turnos[1] = "Tarde";
+            turnos[2] = "Noite";
+            turnos[3] = "Misto";
+            turnos[4] = "Fim de Semana";
+            turnos[5] = "Virtual";
+
+            nomeTurno = turnos[nomeTurno];
+            nomeCampus = $('#campus option:selected').text();
+
+            console.log(forma1);
+            console.log(e[forma1]);
+
+            Number.prototype.format = function (n, x, s, c) {
+              var re = '\\d(?=(\\d{' + (x || 3) + '})+' + (n > 0 ? '\\D' : '$') + ')',
+                num = this.toFixed(Math.max(0, ~~n));
+
+              return (c ? num.replace('.', c) : num).replace(new RegExp(re, 'g'), '$&' + (s || ','));
+            };
+
+            //var dadosMail;
+            // DADOS FRASE
+			
+			var matrizTurno = [];
+			matrizTurno['0'] = 'Manhã';
+			matrizTurno['2'] = 'Noite';
+			matrizTurno['3'] = 'Integral';
+			matrizTurno['5'] = 'Virtual';
+			
+			turnoCerto = matrizTurno[$('#turno option:selected').val()]
+			
+            var dadosFrase = ' <b>' + e['curso'] + '</b> em ' + nomeCampus + ' (' + turnoCerto + '), ';
+            var frase2 = ' com um desconto exclusivo: </p><h1><strong>' + e[forma1] + ' nas demais</strong><span>Valor da mensalidade com desconto: R$' + '' + e[valoresDesconto] + '' + '</span></h1>';
+
+            //HERE 6 - ATIVO
+            if ((tipo == "grad" || tipo == "pos") && (modal == "presencial" || modal == "MIX" || modal == "semi")) {
+              // DADOS FRASE
+			  
+			  var matrizTurno = [];
+			matrizTurno['0'] = 'Manhã';
+			matrizTurno['2'] = 'Noite';
+			matrizTurno['3'] = 'Integral';
+			matrizTurno['5'] = 'Virtual';
+			
+			turnoCerto = matrizTurno[$('#turno option:selected').val()]
+			
+              var dadosFrase = ' <b>' + e['curso'] + '</b> no Campus ' + nomeCampus + ' (' + turnoCerto + '), ';
+              var frase2 = ' com um desconto exclusivo: </p><h1><strong>' + e[forma1] + ' nas demais</strong><span>Valor da mensalidade com desconto: R$' + '' + e[valoresDesconto] + '' + '</span></h1>';
+            }
+
+            /* HERE LIVE */
+            if ((tipo == "pos" && modal == "live learning") || (tipo == "exten" && modal == "live learning")) {
+              var dadosFrase = ' <b style=\'color: #2dccd3;\'>' + e['curso'] + ' (' + turnoCerto + '),</b> ';
+            }
+
+            //HERE4 -- desativado
+            //if (tipo == "grad" && modal == "presencial") {
+            if (false) {
+
+              // frases
+              if (forma == "PA" || forma == "UOV" || forma == "UOV_O") {
+                frase1 = '<p class=\"resultado-topo\">Com a sua aprovação no vestibular, você pode começar a estudar';
+              } else if (forma == "TE") {
+                frase1 = '<p class=\"resultado-topo\">Você pode fazer sua transferência para a Unijorge e começar a estudar';
+              } else if (forma == "EN") {
+                frase1 = '<p class=\"resultado-topo\">Você pode usar sua nota do Enem e começar a estudar ';
+              } else if (forma == "PD") {
+                frase1 = "<p class=\"resultado-topo\">Você pode fazer sua segunda graduação em";
+              }
+              var dadosFrase = ' <b style=\'color: #2dccd3;\'>' + e['curso'] + '</b> agora, sem perder conteúdo, no campus ' + nomeCampus + ' (' + turnoCerto + ').<br /><br />';
+            }
+
+            var fraseHeader = "<h1><strong>*R$99</strong> na primeira mensalidade.</h1>";
+            var dado = e[forma1];
+            var spl = dado.split("-");
+            var desc1 = spl[0];
+            var desc2 = spl[1];
+
+            var dado_parc = e['total_parcelas'];
+
+
+            // console.log(spl);
+
+            if (e[forma1] == "0%") {
+              frase2 = ' </p><h1>' + ' valor da mensalidade: R$' + '<strong>' + e[valoresDesconto] + '</strong>' + '</h1>';
+              $(".aviso").hide();
+              resultado = frase1 + dadosFrase + frase2
+            }
+
+            // ALTERAÇÃO NO CODIGO PARA 2 SEMESTRES
+            if (desc2 == null) {
+              // frase de resposta do simulador
+              resultado = frase1 + dadosFrase + frase2
+              // frase de dados para SendMail
+              //dadosMail = 'tipo=' + tipo + '&modal=' + modal + '&turno=' + nomeTurno + '&campus=' + nomeCampus + '&curso=' + nomeCurso + '&forma=' + formaMail + '&nome=' + nome + '&email=' + email + '&desc=' + e[forma1] + '&valorDesc=' + e[valoresDesconto] + '&desc2=vazio&valorDesc2=vazio';
+            } else {
+              //		console.log("tem")
+              var mail
+              var valorDesconto = e[valoresDesconto];
+              var spldesconto = valorDesconto.split("-");
+              var valor1 = parseFloat(spldesconto[0]).format(2, 3, '.', ',');
+              var valor2 = parseFloat(spldesconto[1]).format(2, 3, '.', ',');
+              if (tipo == "grad" && modal == "presencial") {
+                //alert(curso);
+                // frase de resposta do simulador PARA GRADUAÇÃO PRESENCIAL
+                // var frase2 = 'com um desconto exclusivo: </p><h1>' + desc1 + ' Na 1ª mensalidade: R$' + valor1 + '.</span></h1><h4><img src="img/icon-mais.png" alt="icone mais"></h4><h2>' + desc2 + ' no restante do curso<br/><span>Valor da mensalidade com desconto: R$' + valor2 + '</h2>';
+                frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+              } else if (tipo == "pos") {
+                //console.log("tem-pos");
+                //console.log(duracao_parc+' - '+pagamento_parc);
+                if (dado_parc != "#") {
+                  var spl = dado_parc.split("#");
+                  var duracao_parc = spl[0];
+                  var pagamento_parc = spl[1];
+                  // frase de resposta do simulador
+                  frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1<h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4>><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2><span style="margin-bottom: 15px;font-size: 11px !important;text-transform: none;font-family: FuturaPTBold;">*Número de parcelas totais incluindo a primeira: 14. Duração do curso: 10 meses.</span>';
+                } else {
+                  // frase de resposta do simulador
+                  frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+                }
+                // aqui------------------------------------------------------------------------------------------------------------------------------------------------
+              } else {
+                // frase de resposta do simulador
+                frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+              }
+
+              // MONTAGEM FINAL DO RESULT
+              resultado = frase1 + dadosFrase + frase2
+              // envio de dados para o sendmail
+              //dadosMail = 'tipo=' + tipo + '&modal=' + modal + '&turno=' + nomeTurno + '&campus=' + nomeCampus + '&curso=' + nomeCurso + '&forma=' + formaMail + '&nome=' + nome + '&email=' + email + '&desc=' + desc1 + '&valorDesc=' + valor1 + '&desc2=' + desc2 + '&valorDesc2=' + valor2;
+            }
+
+
+            if ((forma == "UOV" || forma == "UOV_O") && modal == "presencial" || forma == "EN" && modal == "presencial") {
+              var frase3 = '<div class="frase3">Para garantir até 10% de desconto adicional em todo o curso, <strong>ligue para 2574-8888 e saiba como</strong></div>';
+              // MONTAGEM FINAL DO RESULT
+              resultado = frase1 + dadosFrase + frase2 /*+ frase3*/
+            }
+
+
+            if (tipo == "grad" && (forma == "UOV" || forma == "UOV_O") && modal == "presencial" || tipo == "grad" && forma == "EN" && modal == "presencial" || tipo == "grad" && forma == "TE" && modal == "presencial" || tipo == "grad" && forma == "PD" && modal == "presencial") {
+              console.log(e[forma1]);
+              //var frase2 = 'com um desconto exclusivo: </p> <h1><span>ISENÇÃO DE</span> <strong>UMA MENSALIDADE</strong></h1><h4><img src="img/icon-mais.png" alt="icone mais"></h4><h2> ' + '<strong>' + e[forma1] + '</strong>' + ' ATÉ O FINAL DO CURSO<br/><span>Valor da mensalidade com desconto: <strong>R$</strong>' + '<strong>' + e[valoresDesconto] + '</strong>' + '</span></h2>';
+              frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+              //frase2 = 'com um desconto exclusivo: </p><h1><strong>*R$99</strong> na primeira mensalidade.</h1><h1 class="txt_descuento"><div class="circlediv"><i class="fas fa-plus"></i></div>' + '<strong>' + desc1 + ' nas demais</strong><span style="color: #333;>Valor da mensalidade com desconto: R$' + '' + e[valoresDesconto] + ')' + '.</span></h1>';
+              // if (desc2 != null){
+              // var frase2 = 'com um desconto exclusivo: </p> <h1><span>ISENÇÃO DA</span> <strong>' + valor1 + 'ª MENSALIDADE</strong></h1><h4><img src="img/icon-mais.png" alt="icone mais"></h4><h2> ' + '<strong>' + desc2 + '</strong>' + ' ATÉ O FINAL DO CURSO<br/><span>Valor da mensalidade com desconto: <strong>R$</strong>' + '<strong>' + valor2 + '</strong>' + '</span></h2>';
+              // var frase2 = 'com um desconto exclusivo: </p> <h1> <strong>R$</strong>' + '<strong>' + valor1 + '' + ' na 1ª mensalidade</strong> </span><span>Somente para inscrições essa semana.</span></h1><h4><img src="img/icon-mais.png" alt="icone mais"></h4><h2> ' + '<strong>' + desc2 + '</strong>' + ' NAS DEMAIS<br/><span>Valor da mensalidade com desconto: <strong>R$</strong>' + '<strong>' + valor2 + '</strong>' + '</span></h2>';
+              // }
+              var str = curso;
+              var st = "VETERINÁRIA";
+
+              if (str.indexOf(st) > -1) {
+                //alert(curso);
+                // frase de resposta do simulador PARA GRADUAÇÃO PRESENCIAL
+                // var frase2 = 'com um desconto exclusivo: </p><h1>' + desc1 + ' Na 1ª mensalidade: R$' + valor1 + '.</span></h1><h4><img src="img/icon-mais.png" alt="icone mais"></h4><h2>' + desc2 + ' no restante do curso<br/><span>Valor da mensalidade com desconto: R$' + valor2 + '</h2>';
+                frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+              } else {
+                //------- here ------- here ------- here ------- here ------- here -------
+                // frase de resposta do simulador PARA GRADUAÇÃO PRESENCIAL
+                //var frase2 = 'com um desconto exclusivo: </p><h1>' + desc1 + ' Na 1ª mensalidade: R$' + valor1 + '.</span></h1><h4><img src="img/icon-mais.png" alt="icone mais"></h4><h2>' + desc2 + ' no restante do curso<br/><span>Valor da mensalidade com desconto: R$' + valor2 + '</h2>';
+                //antiga 23/03 frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na primeira mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h2>' + '<strong style="font-size: 17pt;">100% na segunda e terceira mensalidades*</strong><br/><span style="color: #333;">Valor das demais mensalidades com desconto: R$' + '' + valor2 + '' +  '</span></h2><h2 style="font-size: 1.1em !important;border:  0;margin-top: -15px !important;padding: 0;"><span style="text-align: left;">*fevereiro e março</span></h2>';
+                frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+              }
+
+              var frase3 = '<div class="frase3">Para garantir até 10% de desconto adicional em todo o curso, <strong>ligue para 2574-8888 e saiba como</strong></div>';
+              // MONTAGEM FINAL DO RESULT
+              resultado = frase1 + dadosFrase + frase2
+            }
+
+
+            if (tipo == "pos" && modal == "presencial") {
+              frase2 = 'com um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong></span><span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais</strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+              // MONTAGEM FINAL DO RESULT
+              resultado = frase1 + dadosFrase + frase2
+            }
+            //HERE4 -- desativado
+            //if (tipo == "grad" && modal == "presencial") {
+            if (false) {
+              frase2 = 'Você só paga 3 mensalidades neste semestre e ainda garante um desconto exclusivo: </p><h1>' + '<strong>' + desc1 + '' + ' na 1ª mensalidade</strong><br/> <span>Valor da mensalidade com desconto: R$' + '' + valor1 + '' + '</span></h1><h4><img src="' + WPURLS.urlTheme + '/simulador/tradicional/img/icone-mais.svg" alt="icone mais"></h4><h2>' + '<strong>' + desc2 + ' nas demais </strong><br/><span style="color: #333;">Valor da mensalidade com desconto: R$' + '' + valor2 + '' + '</span></h2>';
+              // MONTAGEM FINAL DO RESULT
+              resultado = frase1 + dadosFrase + frase2
+            }
+
+
+            //UJ
+            //LINK DIFERENTE PGEAD
+            if (modal == "virtual" && tipo == "pos") {
+              formpath = "https://admissoes.posonline.unijorge.edu.br/";
+              pathComplemento = "";
+            }
+
+            /* HERE LIVE */
+            if ((tipo == "pos" && modal == "live learning") || (tipo == "exten" && modal == "live learning")) {
+
+              formpath = "https://web.unijorge.edu.br/ProcessoSeletivoSimplificado?tipo_ingresso=SelecaoPos";
+              pathComplemento = "";
+            }
+
+            // montando o link para o formulário de inscrição com os dados do usuário
+            // como posision link pedro
+            //link = formpath + path + "AnoPeriodo/" + semestre + "?campus=" + campus + "&Curso=" + idCurso + "&Turno=" + turno + path2 + "&Nome=" + nome + "&Email=" + email + "&Cpf=" + cpf + "&Celular=" + cel + "&codFaculdade=" + codFaculdade;
+            // nueva composicion de link
+            link2 = formpath + pathComplemento;
+            //  composicion de envio de mail pedro no esta en uso por uso
+            // mail = dadosMail + "&linkmail=" + formpath + path + "AnoPeriodo/" + semestre + "&idTurno=" + turno + path2 + "&idCurso=" + idCurso + "&idCampus=" + campus;
+            // // ENVIANDO PARA SENDMAIL
+            //console.log("Mail" + mail);
+            //$.ajax({
+            //  type: "POST",
+            //  url: "mail/mailSender.php?",
+            //  data: mail
+            //});
+          });
+
+          $("#desconto").html(resultado);
+          //$(".aviso").html(fraseEnem);
+          $(".aviso").html("");
+          // los parametros usaban la variable link sin el dos el 2 pertnece a la nueva funcion
+
+          //HERE 28-10-2021 -- desativado!!
+
+          /*curso_r    = $('#curso option:selected').val().split(';')[0].trim();
+          cpf_r      = $('#cpf').val().replaceAll('.', '').replaceAll('-', '').trim();
+          nome_r     = $('#nome').val().trim();
+          telefone_r = $('#celular').val().replaceAll('(', '').replaceAll(')', '').replaceAll('-', '').trim();
+          email_r    = $('#email').val().trim();
+          
+          
+          if( $('#forma option:selected').val() == 'UOV'   ){
+            forma_r = 'Vestibular';
+          }
+          if( $('#forma option:selected').val() == 'UOV_O' ){
+            forma_r = 'Vestibular';
+          }
+          if( $('#forma option:selected').val() == 'TE'    ){
+            forma_r = 'TransfExterna';
+          }
+          if( $('#forma option:selected').val() == 'PD'    ){
+            forma_r = 'MatriculaEspecial';
+          }
+          if( $('#forma option:selected').val() == 'EN'    ){
+            forma_r = 'ENEM';
+          }
+          
+          if($('#tipo option:selected').val() == 'pos'){
+            forma_r = 'selecaoPos';
+          }else if($('#tipo option:selected').val() == 'exten'){
+            forma_r = 'SelecaoExtensao';
+          }
+          
+          param_r = '?tipo_ingresso=' + forma_r + '&curso=' + curso_r + '&cpf=' + cpf_r + '&nome=' + nome_r + '&telefone=' + telefone_r + '&email=' + email_r;
+          
+          link2 = "https://web.unijorge.edu.br/ProcessoSeletivoSimplificado" + param_r;*/
+
+          $("#simu-inscricao").attr('href', link2);
+
+
+          $("#tipoOp").attr('value', link2);
+        });
+      }
+    } else {
+      alert("Favor preencher todos os dados corretamente.");
+    }
+  });
+});
