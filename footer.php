@@ -601,7 +601,7 @@
             <p class="footer-seals__text">Selo Responsabilidade<br> social das IES</p>
             <img class="footer-seals__img"
               loading="lazy"
-              src="<?php echo esc_url( home_url('/wp-content/uploads/2026/04/HorztNegtv.webp') ); ?>"
+              src="https://www.unijorge.edu.br/wp-content/uploads/2026/04/HorztNegtv.webp"
               alt="Selo Responsabilidade social das IES">
           </li>
         </ul>
