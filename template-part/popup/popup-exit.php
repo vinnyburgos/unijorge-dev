@@ -12,7 +12,8 @@
 
     <div class="uvapop__frame">
 
-      <h2 class="uvapop__price">12.12</h2>
+      <!-- <h2 class="uvapop__price">12.12</h2> -->
+      <h2 class="uvapop__price"><img class="uvapop__image" src="/wp-content/themes/unijorge/template-part/popup/assets/doze.png" alt=""></h2>
 
 
       <!-- BLOCO DE PREÇO -->
