@@ -1,26 +1,5 @@
 <?php
 
-if ( ! function_exists( 'ujpn_load_template' ) ) {
-  /**
-   * Puxa o template Parceiros Nova a partir da pasta parceiro/ do tema.
-   */
-  function ujpn_load_template() {
-    $candidates = array(
-      get_stylesheet_directory() . '/parceiro/inc/bootstrap.php',
-      get_template_directory() . '/parceiro/inc/bootstrap.php',
-    );
-
-    foreach ( $candidates as $bootstrap ) {
-      if ( is_readable( $bootstrap ) ) {
-        require_once $bootstrap;
-        return;
-      }
-    }
-  }
-}
-
-ujpn_load_template();
-
 function themeStyle(): void {
   $theme_dir = get_template_directory();
   $theme_uri = get_template_directory_uri();
@@ -691,20 +670,20 @@ function get_visible_categories_course_search()
   global $wpdb;
   $rows = $wpdb->get_results("SELECT DISTINCT pri.parent as pri_parent, pri.term_id as pri_term_id, pri.name as pri_name, sec.parent as sec_parent, sec.term_id as sec_term_id, sec.name as sec_name
       FROM (
-	      SELECT cat_term_taxonomy.parent, cat_terms.term_id, cat_terms.name, cat_posts.ID
-	      FROM wp_term_taxonomy AS cat_term_taxonomy
-	      INNER JOIN wp_terms AS cat_terms ON cat_term_taxonomy.term_id = cat_terms.term_id
-	      INNER JOIN wp_term_relationships AS cat_term_relationships ON cat_term_taxonomy.term_taxonomy_id = cat_term_relationships.term_taxonomy_id
-	      INNER JOIN wp_posts AS cat_posts ON cat_term_relationships.object_id = cat_posts.ID
-	      WHERE cat_posts.post_type = 'cursos' AND cat_term_taxonomy.parent IN (9) AND cat_term_taxonomy.taxonomy = 'category' AND cat_posts.post_status = 'publish'
+        SELECT cat_term_taxonomy.parent, cat_terms.term_id, cat_terms.name, cat_posts.ID
+        FROM wp_term_taxonomy AS cat_term_taxonomy
+        INNER JOIN wp_terms AS cat_terms ON cat_term_taxonomy.term_id = cat_terms.term_id
+        INNER JOIN wp_term_relationships AS cat_term_relationships ON cat_term_taxonomy.term_taxonomy_id = cat_term_relationships.term_taxonomy_id
+        INNER JOIN wp_posts AS cat_posts ON cat_term_relationships.object_id = cat_posts.ID
+        WHERE cat_posts.post_type = 'cursos' AND cat_term_taxonomy.parent IN (9) AND cat_term_taxonomy.taxonomy = 'category' AND cat_posts.post_status = 'publish'
       ) AS pri
       INNER JOIN (
-	      SELECT cat_term_taxonomy.parent, cat_terms.term_id, cat_terms.name, cat_posts.ID
-	      FROM wp_term_taxonomy AS cat_term_taxonomy
-	      INNER JOIN wp_terms AS cat_terms ON cat_term_taxonomy.term_id = cat_terms.term_id
-	      INNER JOIN wp_term_relationships AS cat_term_relationships ON cat_term_taxonomy.term_taxonomy_id = cat_term_relationships.term_taxonomy_id
-	      INNER JOIN wp_posts AS cat_posts ON cat_term_relationships.object_id = cat_posts.ID
-	      WHERE cat_posts.post_type = 'cursos' AND cat_term_taxonomy.parent IN (15) AND cat_term_taxonomy.taxonomy = 'category' AND cat_posts.post_status = 'publish'
+        SELECT cat_term_taxonomy.parent, cat_terms.term_id, cat_terms.name, cat_posts.ID
+        FROM wp_term_taxonomy AS cat_term_taxonomy
+        INNER JOIN wp_terms AS cat_terms ON cat_term_taxonomy.term_id = cat_terms.term_id
+        INNER JOIN wp_term_relationships AS cat_term_relationships ON cat_term_taxonomy.term_taxonomy_id = cat_term_relationships.term_taxonomy_id
+        INNER JOIN wp_posts AS cat_posts ON cat_term_relationships.object_id = cat_posts.ID
+        WHERE cat_posts.post_type = 'cursos' AND cat_term_taxonomy.parent IN (15) AND cat_term_taxonomy.taxonomy = 'category' AND cat_posts.post_status = 'publish'
       ) AS sec ON pri.ID = sec.ID");
   $ids = array();
   foreach ($rows as $row) {
@@ -1108,12 +1087,6 @@ function unijorge_enqueue_institutional_template_assets(): void
   );
 }
 add_action('wp_enqueue_scripts', 'unijorge_enqueue_institutional_template_assets');
-
-
-add_action('send_headers', function () {
-    // Permite fontes locais e FontAwesome/CDNs locais, mas bloqueia fonts.gstatic.com
-    header("Content-Security-Policy: font-src 'self' data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;");
-});
 
 
 
