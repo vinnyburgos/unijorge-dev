@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <button onclick="limpar()">Limpar Cache</button>
+    <p id="msg"></p>
+
+    <script>
+        function limpar() {
+            document.getElementById('msg').innerText = 'Limpando...';
+
+            fetch('https://wwwdev.unijorge.edu.br/wp-json/custom/v1/limpar-cache?t=' + Date.now())
+                .then(res => res.text())
+                .then(texto => document.getElementById('msg').innerText = texto)
+                .catch(err => document.getElementById('msg').innerText = 'Erro: ' + err);
+        }
+    </script>
+</body>
+</html>

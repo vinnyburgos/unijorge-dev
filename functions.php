@@ -1,6 +1,5 @@
 <?php
 
-
 if ( ! function_exists( 'ujpn_load_template' ) ) {
   /**
    * Puxa o template Parceiros Nova a partir da pasta parceiro/ do tema.
@@ -1120,7 +1119,7 @@ add_action('send_headers', function () {
 
 
 // RETIRAR DEPOIS
-// 1. Garante que TODOS os Custom Post Types apareçam na tela Ferramentas > Exportar
+
 add_filter( 'register_post_type_args', function( $args, $post_type ) {
     $ignorar = [
         'revision', 'nav_menu_item', 'custom_css', 'customize_changeset',
@@ -1133,7 +1132,7 @@ add_filter( 'register_post_type_args', function( $args, $post_type ) {
     return $args;
 }, 999, 2 );
 
-// 2. Injeta o seletor de Autor em TODOS os Custom Post Types na tela de Exportação
+
 add_action( 'admin_footer-export.php', function() {
     $users_dropdown = wp_dropdown_users( [
         'name'            => 'cpt_author',
@@ -1174,7 +1173,6 @@ add_action( 'admin_footer-export.php', function() {
     <?php
 } );
 
-// 3. Intercepta o download do XML e aplica o filtro de autor para qualquer CPT selecionado
 add_action( 'export_wp', function( $args ) {
     $nativos = [ 'all', 'posts', 'pages', 'attachment' ];
     if ( ! empty( $_GET['cpt_author'] ) && isset( $_GET['content'] ) && ! in_array( $_GET['content'], $nativos, true ) ) {
@@ -1185,3 +1183,32 @@ add_action( 'export_wp', function( $args ) {
     }
 } );
 // RETIRAR DEPOIS
+
+
+// clear wprocket vin
+// 1. Libera o CORS corretamente na REST API do WordPress
+add_action('rest_api_init', function () {
+    remove_filter('rest_pre_serve_request', 'rest_send_cors_headers');
+    add_filter('rest_pre_serve_request', function ($value) {
+        header('Access-Control-Allow-Origin: *');
+        header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type');
+        return $value;
+    });
+}, 15);
+
+// 2. Cria a rota
+add_action('rest_api_init', function () {
+    register_rest_route('custom/v1', '/limpar-cache', [
+        'methods'             => ['POST', 'GET'],
+        'permission_callback' => '__return_true',
+        'callback'            => function () {
+            if (function_exists('rocket_clean_domain')) {
+                rocket_clean_domain();
+                return 'Cache limpo!';
+            }
+            return 'WP Rocket não encontrado.';
+        }
+    ]);
+});
+// clear wprocket vin
