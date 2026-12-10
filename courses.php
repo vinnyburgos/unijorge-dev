@@ -58,6 +58,7 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
                 $categoriesTypePrograms = get_categories(array('child_of' => $categorieTypeProgramsId, 'hide_empty' => 1));
               ?>
               <?php foreach($categoriesTypePrograms as &$category) : ?>
+                <?php if (trim(uj_plain_text($category->name)) === 'Extensão') continue; ?>
                 <option data-category-parent-id="<?php echo $categorieTypeProgramsId;?>" data-category-id="<?php echo $category->term_id;?>" value="<?php echo $category->term_id;?>" class="dynamic-item">
                   <?php echo uj_plain_text($category->name);?>
                 </option>
@@ -196,6 +197,7 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
 <script>
   (function () {
     var SELECT_MODALITY = '.filter__input__modality';
+    var SELECT_TYPE_PROGRAM = '.filter__input__type-program';
     var SELECT_CAMPI = '.filter__input__campi-polo';
 
     var campiCache = null; // todas as opções originais
@@ -203,6 +205,43 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
 
     function getCampiSelect() {
       return document.querySelector(SELECT_CAMPI);
+    }
+
+    function normalizeKey(text) {
+      return (text || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '') // remove acentos
+        .replace(/[\s\-_.]+/g, '') // remove espaços, hífens, etc.
+        .toLowerCase()
+        .trim();
+    }
+
+    function getSelectedOptionKey(selector) {
+      var select = document.querySelector(selector);
+      if (!select) return '';
+
+      var option = select.options[select.selectedIndex];
+      if (!option || option.value === '') return '';
+
+      return normalizeKey(option.textContent);
+    }
+
+    // "Pós-graduação" + "On-line" => exibe TODOS os campi/unidades
+    function showAllCampi() {
+      var select = document.querySelector(SELECT_TYPE_PROGRAM);
+      var modality = document.querySelector(SELECT_MODALITY);
+      if (!select || !modality) return false;
+
+      var typeProgramKey = getSelectedOptionKey(SELECT_TYPE_PROGRAM);
+      var modalityKey = getSelectedOptionKey(SELECT_MODALITY);
+
+      return typeProgramKey === 'posgraduacao' && modalityKey === 'online';
+    }
+
+    function getModalityValue() {
+      var modality = document.querySelector(SELECT_MODALITY);
+      return modality ? modality.value : '';
     }
 
     function storeOriginalOptions() {
@@ -220,9 +259,11 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
         });
     }
 
-    function renderCampiOptions(items) {
+    function renderCampiOptions(items, preserveSelection) {
       var campiSelect = getCampiSelect();
       if (!campiSelect) return;
+
+      var previousValue = preserveSelection ? campiSelect.value : '';
 
       campiSelect.innerHTML = '';
 
@@ -253,18 +294,29 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
         campiSelect.appendChild(option);
       });
 
-      campiSelect.value = '';
+      var hasPrevious = items.some(function (item) {
+        return String(item.id) === String(previousValue);
+      });
+
+      campiSelect.value = hasPrevious ? previousValue : '';
     }
 
-    function loadCampiByModality(modality) {
+    function loadCampiByModality(modality, preserveSelection) {
       var campiSelect = getCampiSelect();
       if (!campiSelect) return;
 
       var currentRequest = ++requestId;
 
+      // Pós-graduação + On-line: lista completa de campi/unidades
+      if (showAllCampi()) {
+        storeOriginalOptions();
+        renderCampiOptions(campiCache || [], preserveSelection);
+        return;
+      }
+
       if (!modality) {
         storeOriginalOptions();
-        renderCampiOptions(campiCache || []);
+        renderCampiOptions(campiCache || [], preserveSelection);
         return;
       }
 
@@ -282,7 +334,7 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
         })
         .then(function (data) {
           if (currentRequest !== requestId) return;
-          renderCampiOptions(Array.isArray(data) ? data : []);
+          renderCampiOptions(Array.isArray(data) ? data : [], preserveSelection);
         })
         .catch(function () {});
     }
@@ -297,6 +349,14 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
 
       storeOriginalOptions();
       loadCampiByModality(event.target.value);
+    }, true);
+
+    // ao trocar o tipo de programa, reavalia a lista de campi/unidades
+    document.addEventListener('change', function (event) {
+      if (!event.target.closest(SELECT_TYPE_PROGRAM)) return;
+
+      storeOriginalOptions();
+      loadCampiByModality(getModalityValue(), true);
     }, true);
 
     if (document.readyState === 'loading') {
