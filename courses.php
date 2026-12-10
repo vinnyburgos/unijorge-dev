@@ -59,14 +59,14 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
               ?>
               <?php foreach($categoriesTypePrograms as &$category) : ?>
                 <option data-category-parent-id="<?php echo $categorieTypeProgramsId;?>" data-category-id="<?php echo $category->term_id;?>" value="<?php echo $category->term_id;?>" class="dynamic-item">
-                  <?php echo $category->name;?>
+                  <?php echo uj_plain_text($category->name);?>
                 </option>
               <?php endforeach;?>
             </select>
           </div>
         </div>
 
-		<div class="courses__filter">
+    <div class="courses__filter">
           <p class="filter__text">Modalidade do curso</p>
           <?php
             $categorieModalitiesId = get_category_by_slug('modalidades')->term_id;
@@ -78,7 +78,7 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
               <option value="" class="desktop-only">Qualquer</option>
               <?php foreach($categoriesModalities as &$category) : ?>
                 <option data-category-parent-id="<?php echo $categorieModalitiesId;?>" data-category-id="<?php echo $category->term_id;?>" value="<?php echo $category->term_id;?>" class="hideable">
-                  <?php echo $category->name;?>
+                  <?php echo uj_plain_text($category->name);?>
                 </option>
               <?php endforeach;?>
             </select>
@@ -103,7 +103,7 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
               <option value="" class="mobile-only">Campi/Unidades</option>
               <option value="" class="desktop-only">Qualquer</option>
               <?php while ( $result->have_posts() ) : $result->the_post(); ?>
-                <option value="<?php the_ID(); ?>"><?php the_title(); ?></option>
+                <option value="<?php the_ID(); ?>"><?php echo uj_plain_text(get_the_title()); ?></option>
               <?php endwhile; ?>
               <?php wp_reset_postdata(); ?>
             </select>
@@ -190,5 +190,120 @@ $secondCategoryId = (int)$_GET['secondCategoryId'];
   } else {
     adicionarBotoesInscricao();
   }
+</script>
+
+<!-- filtra as opções de campi/unidades conforme a modalidade escolhida -->
+<script>
+  (function () {
+    var SELECT_MODALITY = '.filter__input__modality';
+    var SELECT_CAMPI = '.filter__input__campi-polo';
+
+    var campiCache = null; // todas as opções originais
+    var requestId = 0;
+
+    function getCampiSelect() {
+      return document.querySelector(SELECT_CAMPI);
+    }
+
+    function storeOriginalOptions() {
+      if (campiCache) return;
+
+      var campiSelect = getCampiSelect();
+      if (!campiSelect) return;
+
+      campiCache = Array.prototype.slice.call(campiSelect.options)
+        .filter(function (option) {
+          return option.value !== '';
+        })
+        .map(function (option) {
+          return { id: option.value, title: option.textContent.trim() };
+        });
+    }
+
+    function renderCampiOptions(items) {
+      var campiSelect = getCampiSelect();
+      if (!campiSelect) return;
+
+      campiSelect.innerHTML = '';
+
+      var mobileOption = document.createElement('option');
+      mobileOption.value = '';
+      mobileOption.className = 'mobile-only';
+      mobileOption.textContent = 'Campi/Unidades';
+      campiSelect.appendChild(mobileOption);
+
+      var desktopOption = document.createElement('option');
+      desktopOption.value = '';
+      desktopOption.className = 'desktop-only';
+      desktopOption.textContent = 'Qualquer';
+      campiSelect.appendChild(desktopOption);
+
+      if (!items.length) {
+        var emptyOption = document.createElement('option');
+        emptyOption.value = '';
+        emptyOption.disabled = true;
+        emptyOption.textContent = 'Nenhuma unidade disponível';
+        campiSelect.appendChild(emptyOption);
+      }
+
+      items.forEach(function (item) {
+        var option = document.createElement('option');
+        option.value = item.id;
+        option.textContent = item.title;
+        campiSelect.appendChild(option);
+      });
+
+      campiSelect.value = '';
+    }
+
+    function loadCampiByModality(modality) {
+      var campiSelect = getCampiSelect();
+      if (!campiSelect) return;
+
+      var currentRequest = ++requestId;
+
+      if (!modality) {
+        storeOriginalOptions();
+        renderCampiOptions(campiCache || []);
+        return;
+      }
+
+      var formData = new FormData();
+      formData.append('action', 'get_campi_by_modality');
+      formData.append('modality', modality);
+
+      fetch(WPAJAX.ajaxUrl, {
+          method: 'POST',
+          body: formData,
+          credentials: 'same-origin'
+        })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (data) {
+          if (currentRequest !== requestId) return;
+          renderCampiOptions(Array.isArray(data) ? data : []);
+        })
+        .catch(function () {});
+    }
+
+    // capture: true garante que o reset do campi aconteça antes dos
+    // listeners que disparam o AJAX principal da listagem de cursos
+    document.addEventListener('change', function (event) {
+      if (!event.target.closest(SELECT_MODALITY)) return;
+
+      var campiSelect = getCampiSelect();
+      if (campiSelect) campiSelect.value = '';
+
+      storeOriginalOptions();
+      loadCampiByModality(event.target.value);
+    }, true);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', storeOriginalOptions);
+    } else {
+      storeOriginalOptions();
+    }
+  })();
 </script>
 <!-- criação de cta inscreva-se temporariamente, até descobrir a falha vin -->

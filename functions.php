@@ -573,6 +573,134 @@ function master_filter_ajax()
 
 
 
+/**
+ * Converte entidades HTML (ex: &#8217;) em texto legível.
+ * get_the_title() aplica wptexturize, que gera essas entidades.
+ */
+function uj_plain_text($text): string
+{
+  return html_entity_decode((string) $text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+/**
+ * Retorna os campi/polos relacionados a uma modalidade de curso.
+ * Usado para filtrar dinamicamente o select "Campi/Unidades".
+ */
+add_action('wp_ajax_nopriv_get_campi_by_modality', 'uj_get_campi_by_modality');
+add_action('wp_ajax_get_campi_by_modality', 'uj_get_campi_by_modality');
+
+function uj_get_campi_by_modality()
+{
+  $modalityId = isset($_POST['modality']) ? (int) $_POST['modality'] : 0;
+
+  // null = sem filtro de modalidade (devolve todos)
+  $campiIds = $modalityId ? uj_get_campi_ids_by_modality($modalityId) : null;
+
+  $argsCampi = array(
+    'post_type'      => 'campi-polos',
+    'posts_per_page' => -1,
+    'post_status'    => array('publish'),
+    'orderby'        => 'title',
+    'order'          => 'ASC',
+  );
+
+  if (is_array($campiIds)) {
+    if (empty($campiIds)) {
+      wp_send_json(array());
+    }
+    $argsCampi['post__in'] = $campiIds;
+  }
+
+  $queryCampi = new WP_Query($argsCampi);
+  $campi = array();
+
+  while ($queryCampi->have_posts()) : $queryCampi->the_post();
+    $campi[] = array(
+      'id'    => get_the_ID(),
+      'title' => uj_plain_text(get_the_title()),
+    );
+  endwhile;
+
+  wp_reset_postdata();
+
+  wp_send_json($campi);
+}
+
+/**
+ * Resolve quais campi/polos estão ligados a uma modalidade.
+ *
+ * @param int $modalityId ID do termo da categoria de modalidade.
+ * @return array Lista de IDs de campi-polos.
+ */
+function uj_get_campi_ids_by_modality(int $modalityId): array
+{
+  $term = get_term($modalityId, 'category');
+
+  if (!$term || is_wp_error($term)) {
+    return array();
+  }
+
+  $haystack = strtolower(remove_accents($term->slug . ' ' . $term->name));
+
+  if (str_contains($haystack, 'semipresencial')) {
+    $metaKey = 'campos_modalidade_semipresencial_campipolo';
+  } elseif (str_contains($haystack, 'presencial')) {
+    $metaKey = 'campos_modalidade_presencial_campipolo';
+  } elseif (str_contains($haystack, 'ead') || str_contains($haystack, 'distancia')) {
+    $metaKey = 'campos_modalidade_ead_campipolo';
+  } else {
+    return array();
+  }
+
+  $cursosIds = get_posts(array(
+    'post_type'      => 'cursos',
+    'post_status'    => 'publish',
+    'posts_per_page' => -1,
+    'fields'         => 'ids',
+    'category__and'  => array($modalityId),
+    'meta_query'     => array(
+      'relation' => 'AND',
+      array(
+        'key'     => 'campos_do_curso_curso_ativo',
+        'value'   => '1',
+        'compare' => '==',
+      ),
+    ),
+  ));
+
+  $campiIds = array();
+
+  foreach ($cursosIds as $cursoId) {
+    $value = get_post_meta($cursoId, $metaKey, true);
+
+    if (!$value) {
+      continue;
+    }
+
+    $value = maybe_unserialize($value);
+
+    if (!is_array($value)) {
+      $value = array($value);
+    }
+
+    foreach ($value as $item) {
+      if (is_array($item)) {
+        $id = (int) ($item['ID'] ?? $item['id'] ?? 0);
+      } elseif (is_object($item)) {
+        $id = (int) ($item->ID ?? 0);
+      } else {
+        $id = (int) $item;
+      }
+
+      if ($id) {
+        $campiIds[$id] = $id;
+      }
+    }
+  }
+
+  return array_values($campiIds);
+}
+
 add_filter('posts_where', 'title_like_posts_where', 10, 2);
 function title_like_posts_where($where, $wp_query)
 {

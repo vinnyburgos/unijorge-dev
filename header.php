@@ -19,7 +19,6 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
     <!-- <meta name="adopt-website-id" content="a256c8fa-5498-4e80-8d7a-f502272f510f" /> LGPD -->
     <title>UNIJORGE</title>
 
-
 <!-- control fonts vini -->
 <link rel="stylesheet" href="https://use.typekit.net/wbz3xtw.css">/
 <script>  
