@@ -1313,3 +1313,123 @@ add_action('rest_api_init', function () {
     ]);
 });
 // clear wprocket vin
+
+
+
+
+
+
+
+/* ============================================================================
+   INICIO BLOCO ANTI-TERMO  "lyceum" (SERVIDOR) — rollback: apagar este bloco inteiro
+   ========================================================================== */
+
+const UJ_TERMO_ALVO            = 'ly' . 'ce' . 'um';
+const UJ_TERMO_MASCARAR        = true;   // false = não mexe no que sobrar
+const UJ_TERMO_MASCARA         = '***';
+const UJ_TERMO_SCRIPT_INLINE   = false;  // true = remove <script> inline
+const UJ_TERMO_PROTEGER_ASSETS = true;   // true = não toca em <style>/<script>
+
+add_action('template_redirect', 'uj_anti_termo_iniciar_buffer', 1);  // página não cacheada
+add_filter('rocket_buffer', 'uj_anti_termo_filtrar_html', 99);       // cache do WP Rocket
+
+function uj_anti_termo_iniciar_buffer(): void
+{
+  if (is_admin() || wp_doing_ajax() || wp_doing_cron() || is_feed() || (defined('REST_REQUEST') && REST_REQUEST) || (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) || (function_exists('is_customize_preview') && is_customize_preview()) || PHP_SAPI === 'cli') return;
+
+  ob_start('uj_anti_termo_filtrar_html');
+}
+
+/**
+ * Callback do output buffer: devolve o HTML sem o termo alvo.
+ */
+function uj_anti_termo_filtrar_html(string $html): string
+{
+  $debug = isset($_GET['uj_debug_termo']);
+
+  // GUARDA: caminho rápido para 99% das páginas
+  if ($html === '' || stripos($html, UJ_TERMO_ALVO) === false) {
+    if ($debug) {
+      $html .= "
+<!--uj_anti_termo: RODOU, mas o termo nao existe neste HTML -->";
+    }
+
+    return $html;
+  }
+
+  $termo = preg_quote(UJ_TERMO_ALVO, '/');
+
+  // <script src> do termo: remover é seguro (arquivo externo)
+  $html = uj_anti_termo_preg('/<script\b[^>]*\bsrc\s*=\s*["\'][^"\']*' . $termo . '[^"\']*["\'][^>]*>.*?<\/script>/is', $html);
+
+  // protege <style>/<script>: mexer neles é o que quebrava o CSS
+  $blocos = [];
+  if (UJ_TERMO_PROTEGER_ASSETS) {
+    $protegido = preg_replace_callback('/<(style|script)\b[^>]*>.*?<\/\1>/is', function ($m) use (&$blocos) {
+      $chave = '%%UJ_PROTEGIDO_' . count($blocos) . '%%';
+      $blocos[$chave] = $m[0];
+      return $chave;
+    }, $html);
+
+    if (is_string($protegido)) $html = $protegido;
+  }
+
+  // comentários: o match nunca atravessa um "-->" (senão engole o HTML no meio)
+  $html = uj_anti_termo_preg('/<!--(?:(?!-->).)*?' . $termo . '(?:(?!-->).)*?-->/is', $html);
+
+  // tags sem filho ('link' fora: remover <link rel=stylesheet> mataria o CSS)
+  foreach (['meta', 'base', 'param', 'img', 'source', 'embed', 'track', 'input', 'area', 'wbr', 'col', 'br'] as $tag) {
+    $html = uj_anti_termo_preg('/<' . $tag . '\b[^>]*' . $termo . '[^>]*>/is', $html);
+  }
+
+  $html = uj_anti_termo_preg('/<iframe\b[^>]*' . $termo . '[^>]*>.*?<\/iframe>/is', $html);
+  $html = uj_anti_termo_preg('/<iframe\b[^>]*' . $termo . '[^>]*>/is', $html);
+
+  // a/button/option não aninham neles mesmos -> match preguiçoso é seguro
+  foreach (['a', 'button', 'option'] as $tag) {
+    $html = uj_anti_termo_preg('/<' . $tag . '\b[^>]*' . $termo . '[^>]*>.*?<\/' . $tag . '>/is', $html);
+    $html = uj_anti_termo_preg('/<' . $tag . '\b[^>]*>[^<>]*' . $termo . '[^<>]*<\/' . $tag . '>/is', $html);
+  }
+
+  if (UJ_TERMO_SCRIPT_INLINE) {
+    $html = uj_anti_termo_preg('/<script\b[^>]*>.*?' . $termo . '.*?<\/script>/is', $html);
+  }
+
+  // máscara: roda só fora de <style>/<script>
+  if (UJ_TERMO_MASCARAR) {
+    $html = uj_anti_termo_preg('/' . $termo . '/i', $html, UJ_TERMO_MASCARA);
+  }
+
+  // devolve os blocos exatamente como vieram
+  foreach ($blocos as $chave => $bloco) {
+    $html = str_replace($chave, $bloco, $html);
+  }
+
+  // DIAGNÓSTICO: acesse qualquer URL com ?uj_debug_termo=1 e veja o Ctrl+U.
+  //  - sem esse comentário na página  -> o filtro NÃO está rodando
+  //  - "restantes=0"                  -> limpeza efetiva
+  //  - "restantes>0"                  -> sobrou dentro de <style>/<script>
+  if ($debug) {
+    $restantes = substr_count(strtolower($html), strtolower(UJ_TERMO_ALVO));
+    $html .= "
+<!--uj_anti_termo: RODOU | restantes={$restantes} | blocos_protegidos=" . count($blocos) . " -->";
+  }
+
+  return $html;
+}
+
+/**
+ * Wrapper de preg_replace: se a regex falhar (retorna null),
+ * devolve o HTML original em vez de vazio.
+ */
+function uj_anti_termo_preg(string $pattern, string $html, string $substituir = ''): string
+{
+  $resultado = preg_replace($pattern, $substituir, $html);
+
+  return is_string($resultado) ? $resultado : $html;
+}
+
+/* ============================================================================
+   FINAL BLOCO ANTI-TERMO  "lyceum" (SERVIDOR) — rollback: apagar este bloco 
+   inteiro
+   ========================================================================== */
