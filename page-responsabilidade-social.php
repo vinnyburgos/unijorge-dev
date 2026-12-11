@@ -9,3 +9,9 @@
   <?php include 'modais.php'; ?>
 </main>
 <?php get_footer(); ?>
+
+<style>
+.template-wisiwig p {
+    left: 0;
+}
+</style>
