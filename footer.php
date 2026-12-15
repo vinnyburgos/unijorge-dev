@@ -485,12 +485,12 @@
       <h5 class="footer__menus__menu__title">
         Acontece na Unijorge</h5>
       <ul class="footer__menus__menu__list">
-        <li class="footer__menus__menu__list__item">
+        <!-- <li class="footer__menus__menu__list__item">
           <a class="footer__menus__menu__list__item__link"
             href="/galeria">
             Galerias
           </a>
-        </li>
+        </li> -->
         <li class="footer__menus__menu__list__item">
           <a class="footer__menus__menu__list__item__link"
             href="/noticias/">
