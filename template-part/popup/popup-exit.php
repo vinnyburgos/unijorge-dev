@@ -54,7 +54,7 @@
       <p class="uvapop__legal">
         *Confira condições e exceções em <a href="https://unijorge.edu.br/regulamentos" target="_blank" rel="noopener noreferrer">unijorge.edu.br/regulamentos</a>.<br>
         *O cupom não é válido para candidatos que já possuem inscrição.<br>
-        *Cupom válido de 15/12 até 27/12. Desconto de 5% aplicado exclusivamente à primeira parcela.
+        *Cupom válido de 15/12 até 28/12. Desconto de 5% aplicado exclusivamente à primeira parcela.
       </p>
 
     </div>
