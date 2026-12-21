@@ -807,7 +807,7 @@
 
 <div class="sticky-chat-box stick-close" onclick="abrechat();">X</div>
 <div class="sticky-chat-box">
-  <img width="80" height="80" loading="lazy" id="sticky-chat-box-open" src="<?php echo esc_url( home_url('/wp-content/uploads/2024/11/main.svg') ); ?>" class="sticky-chat-main-icon" onclick="openStickyChat();">
+  <img alt="Chat Unijorge" width="80" height="80" loading="lazy" id="sticky-chat-box-open" src="<?php echo esc_url( home_url('/wp-content/uploads/2024/11/main.svg') ); ?>" class="sticky-chat-main-icon" onclick="openStickyChat();">
   <p id="sticky-chat-box-close" class="sticky-chat-box-close" onclick="closeStickyChat();">X</p>
 </div>
 <div id="sticky-chat-box-text" class="sticky-chat-text">Oi, como posso te ajudar?<div class="sticky-chat-sidearrow"></div>
