@@ -70,9 +70,9 @@
       <?php endif;?>
       <?php if($subscriptionOpen) : ?>
       <div class="presentation__buttons">
-       <!--  <a href="/simulador-de-desconto" target="_blank"
+        <a id="nopos" href="/simulador-de-desconto" target="_blank"
           class="presentation__button">Simulador<br />
-          de Desconto</a> -->
+          de Desconto</a>
         <a href="/ingresso" class="presentation__button">Formas de<br /> ingresso</a>
       </div>
     </div>
@@ -89,3 +89,21 @@
     }
   }
 </style>
+
+<!-- coontrole do botao do simulador vin  -->
+<script>
+  (function () {
+    var nopos = document.getElementById('nopos');
+    if (!nopos) return;
+
+    var label = document.querySelector('.course-intro__label');
+    var labelText = label ? label.textContent.replace(/\s+/g, ' ').trim() : '';
+    var isPosGraduacao = labelText.indexOf('Pós-graduação') !== -1;
+
+    // Remove o "Simulador de Desconto" quando FOR Pós-graduação.
+    if (isPosGraduacao && nopos.parentNode) {
+      nopos.remove();
+    }
+  })();
+</script>
+<!-- coontrole do botao do simulador vin  -->

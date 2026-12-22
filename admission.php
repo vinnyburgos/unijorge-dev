@@ -1739,7 +1739,63 @@ $lyceymURL = $isTestEnvironment ? "https://ambiente-hep3.lyceum.com.br/processo-
       <h3 style="display: none;">Reingresso</h3>
     <?php } ?>
 
+    <?php if (!isset($activeList["aba_pos_graduacao"]) || $activeList["aba_pos_graduacao"] == 1) { ?>
+      <input type="radio" name="admission-tab" id="pos-graduacao" />
+      <label class="admission__tab" for="pos-graduacao">Pós-graduação</label>
+      <h3 style="display: none;">Pós-graduação</h3>
+    <?php } ?>
+
   </div>
+
+  <style>
+    /* Ajusta os botões das abas para caberem no tamanho da tela */
+    .admission__tabs {
+      display: flex !important;
+      flex-wrap: wrap;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .admission__tabs .admission__tab {
+      flex: 1 1 0;
+      min-width: 0;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-left: 6px;
+      padding-right: 6px;
+      margin: 0;
+    }
+
+    @media (max-width: 767px) {
+      .admission__tabs .admission__tab {
+        flex: 1 1 50%;
+        max-width: 50%;
+        font-size: 13px;
+      }
+    }
+
+    /* Subtabs da aba Pós-graduação (Inscreva-se / Matrícula) */
+    .admission__body[data-tab-content="pos-graduacao"] .admission__subtabs {
+      display: flex !important;
+      flex-wrap: wrap;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .admission__body[data-tab-content="pos-graduacao"] .admission__subtab {
+      flex: 1 1 50%;
+      min-width: 0;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 0;
+    }
+  </style>
 
   <div class="admission__body" data-tab-content="enem">
     <div class="admission__subtabs" data-active-tab="admission-enem-1">
@@ -3356,6 +3412,67 @@ $lyceymURL = $isTestEnvironment ? "https://ambiente-hep3.lyceum.com.br/processo-
             </div>
           <?php endforeach; ?>
         <?php endif; ?>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOVO: aba Pós-graduação -->
+  <div class="admission__body" data-tab-content="pos-graduacao">
+    <div class="admission__subtabs" data-active-tab="admission-pos-1">
+      <input type="radio" name="admission-pos-tab" id="admission-pos-1" checked />
+      <label class="admission__subtab" for="admission-pos-1">Inscreva-se</label>
+      <h4 style="display: none;">Inscreva-se</h4>
+
+      <input type="radio" name="admission-pos-tab" id="admission-pos-2" />
+      <label class="admission__subtab" for="admission-pos-2">Matrícula</label>
+      <h4 style="display: none;">Matrícula</h4>
+    </div>
+
+    <div class="admission__content" data-tab-content="admission-pos-1">
+      <div class="admission__wrap">
+        <div class="template-admission">
+
+          Se você já possui um diploma de graduação e quer avançar na sua carreira com uma pós-graduação on-line na UNIJORGE, temos um processo fácil e ágil para você começar seus estudos.<br><br>
+
+          Na plataforma de inscrição, preencha as informações básicas e selecione a área de interesse Informe o CEP, rua, número, complemento, bairro, cidade e estado.<br><br>
+
+          Escolha a melhor opção para o seu perfil, com parcelas mensais fixas. Leia e aceite eletronicamente o contrato. <br>
+
+          Efetue o pagamento da 1ª mensalidade, via Pix ou cartão de crédito Aguarde o recebimento por e-mail do seu acesso ao conteúdo do curso. Garanta agora mesmo sua vaga e comece sua pós com flexibilidade.
+
+          <a href="https://app.unijorge.edu.br/inscricao-pos" target="_blank" id="" style="display:block;color:#fff;" class="botao-graduacao">Inscrição <span class="seta" style="color:#fff">▶</span></a>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="admission__content" data-tab-content="admission-pos-2">
+      <div class="admission__wrap">
+        <div class="template-admission">
+
+          Se você já foi deu início à sua inscrição, conclua sua matrícula.<br><br>
+
+          Para concluir sua matrícula, é simples:<br><br>
+
+          1. Entre na plataforma de inscrição, clicando <a href="https://app.unijorge.edu.br/inscricao-pos/minhasinscricoes/buscar" target="_blank">aqui.</a><br>
+          2. Busque sua inscrição com seu CPF ou e-mail.<br>
+          3. Confirme a leitura e aceite o contrato, que contém os detalhes e condições do curso, antes de finalizar a compra.<br>
+          4. Selecione entre Pix ou cartão de crédito para realizar o pagamento da primeira mensalidade.<br><br>
+
+          Pronto! Você estará matriculado e, no primeiro dia de aula, por e-mail, receberá seu acesso com a liberação automática ao conteúdo.<br><br>
+
+          Se você já foi deu início à sua inscrição, conclua sua matrícula.<br><br>
+
+          Para concluir sua matrícula, é simples:<br><br>
+
+          1. Entre na plataforma de inscrição, clicando aqui.<br>
+          2. Busque sua inscrição com seu CPF ou e-mail.<br>
+          3. Confirme a leitura e aceite o contrato, que contém os detalhes e condições do curso, antes de finalizar a compra.<br>
+          4. Selecione entre Pix ou cartão de crédito para realizar o pagamento da primeira mensalidade.<br><br>
+
+          Pronto! Você estará matriculado e, no primeiro dia de aula, por e-mail, receberá seu acesso com a liberação automática ao conteúdo.
+
+        </div>
       </div>
     </div>
   </div>
