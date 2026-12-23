@@ -1282,4 +1282,16 @@ add_action( 'export_wp', function( $args ) {
         exit;
     }
 } );
+
+/**
+ * Centro Universitário IA Unijorge
+ * Importa o grupo de campos para o plugin ACF (banco do WordPress),
+ * para o grupo aparecer em ACF > Grupos de campos e poder ser editado
+ * pelos usuários no painel.
+ */
+$uia_acf_loader = get_template_directory() . '/inc/universidade-ia-acf.php';
+if ( is_readable( $uia_acf_loader ) ) {
+  require_once $uia_acf_loader;
+}
+
 // RETIRAR DEPOIS

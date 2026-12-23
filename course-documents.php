@@ -80,7 +80,7 @@
         Uma foto 3x4;<br />
         Comprovante de Residência (original e cópia);<br />
         Contrato assinado (assinatura e rubrica em todas as páginas).<br />
-        Observação: Quando o candidato for aluno da Universidade Veiga de Almeida, deverá apresentar apenas o item a). Caso não tenha diploma expedido, poderá ser aceito com o Certificado de Conclusão de Curso, o qual pode ser atestado pela própria Secretaria.
+        Observação: Quando o candidato for aluno da Unijorge, deverá apresentar apenas o item a). Caso não tenha diploma expedido, poderá ser aceito com o Certificado de Conclusão de Curso, o qual pode ser atestado pela própria Secretaria.
       </p>
     </div>
   </div>
