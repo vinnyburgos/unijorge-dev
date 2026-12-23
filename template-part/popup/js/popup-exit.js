@@ -6,14 +6,13 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
     }
 
-    const STORAGE_KEY = 'uj_exit_popup_decimo_2026_v1';
+    const STORAGE_KEY = 'uj_exit_popup_11_2026_v1';
     const EXPIRATION_MINUTES = 10;
     let hasShownThisPage = false;
 
     const closeBtn = overlay.querySelector('.uvapop__close');
     const couponBtn = overlay.querySelector('#uj-coupon');
     const couponCode = couponBtn ? (couponBtn.getAttribute('data-coupon') || '').trim() : '';
-
     function canShowPopup() {
         const lastShown = localStorage.getItem(STORAGE_KEY);
         if (!lastShown) return true;
