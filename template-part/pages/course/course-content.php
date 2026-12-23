@@ -468,3 +468,124 @@ require_once get_template_directory() . '/inc/course-enrollment.php';
   </div>
   <?php endif;?>
 </section>
+
+<script>
+  (function () {
+    /**
+     * Regra de Pós-graduação: o conteúdo do .course-intro__label é "Pós-graduação".
+     * Quando for, nas tabs do EAD:
+     * - o label de #ead-planos passa a ser "Plano de Estudos";
+     * - os .course__tab pais de #ead-investimento, #ead-diferenciais e
+     *   #ead-coordenadores são removidos.
+     */
+    function normalize(text) {
+      var value = (text || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+      if (typeof value.normalize === 'function') {
+        value = value.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      return value;
+    }
+
+    function isPostGraduationCourse() {
+      var target = normalize('Pós-graduação');
+      var labels = document.querySelectorAll('.course-intro__label');
+
+      for (var i = 0; i < labels.length; i++) {
+        if (normalize(labels[i].textContent).indexOf(target) !== -1) {
+          return true;
+        }
+      }
+
+      return false;
+    }
+
+    // Acha o .course__tab que é pai do input com o id informado.
+    function findTabByInputId(root, id) {
+      var element = root.querySelector('#' + id);
+
+      while (element && element !== root) {
+        if (element.classList && element.classList.contains('course__tab')) {
+          return element;
+        }
+
+        element = element.parentNode;
+      }
+
+      return null;
+    }
+
+    function applyPostGraduationRule() {
+      if (!isPostGraduationCourse()) {
+        return;
+      }
+
+      var eadTabContent = document.querySelector('[data-tab-content="ead"]');
+
+      if (!eadTabContent) {
+        return;
+      }
+
+      var plansLabel = eadTabContent.querySelector('label[for="ead-planos"]');
+
+      if (plansLabel) {
+        plansLabel.textContent = 'Plano de Estudos';
+      }
+
+      ['ead-investimento', 'ead-diferenciais', 'ead-coordenadores'].forEach(function (id) {
+        var tab = findTabByInputId(eadTabContent, id);
+
+        if (tab && tab.parentNode) {
+          tab.parentNode.removeChild(tab);
+        }
+      });
+    }
+
+    // Quando sobram apenas 2 tabs no container, elas ficam metade/metade.
+    function harmonizeTwoTabs() {
+      var tabsContainers = document.querySelectorAll('.course__tabs');
+
+      for (var i = 0; i < tabsContainers.length; i++) {
+        var container = tabsContainers[i];
+        var tabs = [];
+
+        for (var j = 0; j < container.children.length; j++) {
+          var child = container.children[j];
+
+          if (child.classList && child.classList.contains('course__tab')) {
+            tabs.push(child);
+          }
+        }
+
+        if (tabs.length !== 2) {
+          continue;
+        }
+
+        container.style.display = 'flex';
+        container.style.flexWrap = 'nowrap';
+
+        for (var k = 0; k < tabs.length; k++) {
+          tabs[k].style.flex = '1 1 50%';
+          tabs[k].style.width = '50%';
+          tabs[k].style.maxWidth = '50%';
+          tabs[k].style.minWidth = '0';
+        }
+      }
+    }
+
+    function run() {
+      applyPostGraduationRule();
+      harmonizeTwoTabs();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run);
+    } else {
+      run();
+    }
+
+    // Reexecuta depois do load, caso algum script do tema recrie as tabs.
+    window.addEventListener('load', run);
+  })();
+</script>
