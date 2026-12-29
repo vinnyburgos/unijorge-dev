@@ -38,7 +38,7 @@
   position: relative;
   width: min(600px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
-  padding: 18px 16px 16px;
+  padding: 14px 14px 12px;
   overflow: hidden;
   background-color: var(--uvapop-lime);
   border-radius: 18px;
@@ -84,7 +84,7 @@
   flex-direction: column;
   align-items: center;
   min-height: 0;
-  padding: 10px 16px 124px;
+  padding: 6px 16px 154px;
   overflow: auto;
   border: 2px solid rgba(255, 255, 255, 0.92);
   border-radius: 28px;
@@ -94,7 +94,7 @@
 .uvapop__hero {
   position: relative;
   width: 100%;
-  margin: 0 0 18px;
+  margin: 0 0 10px;
 }
 
 .uvapop__campaign,
@@ -111,7 +111,7 @@
 
 .uvapop__campaign-mark {
   display: block;
-  width: min(46%, 195px);
+  width: min(42%, 176px);
   height: auto;
   margin: 0 auto;
   fill: currentColor;
@@ -125,7 +125,7 @@
   justify-content: center;
   width: 100%;
   margin: 0;
-  padding: 46px 24px 26px;
+  padding: 38px 24px 20px;
   border-radius: 28px;
   background: linear-gradient(90deg, #9bb83a 0%, #7d9a32 46%, #4c5b1c 100%);
 }
@@ -184,7 +184,7 @@
 
 .uvapop__discount {
   max-width: 520px;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: var(--uvapop-blue);
   font-size: 15px;
   line-height: 1.25;
@@ -197,7 +197,7 @@
   justify-content: center;
   width: min(100%, 340px);
   min-height: 48px;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   padding: 10px 24px;
   border-radius: 8px;
   background: var(--uvapop-blue);
@@ -222,7 +222,7 @@
   align-items: stretch;
   width: min(100%, 360px);
   min-height: 82px;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   padding: 0;
   border: 2px dashed rgba(255, 255, 255, 0.95);
   border-radius: 12px;
@@ -348,23 +348,45 @@
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  width: 228px;
-  height: 128px;
-  padding: 0 20px 14px 0;
-  background: var(--uvapop-white);
-  border-top-left-radius: 160px 128px;
+  width: 281px;
+  height: 156px;
+  padding: 0 18px 45px 0;
+  overflow: hidden;
+  background-color: transparent;
+  background-image: url("brand-mask.png");
+  background-image: url(data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20281%20156%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M%200%20156%20L%20126.97%2043.68%20C%20133.14%2038.25%20139.14%2032.59%20145.70%2027.63%20C%20150.97%2023.66%20156.59%2020.14%20162.36%2016.94%20C%20168.40%2013.58%20174.61%2010.44%20181.09%208.02%20C%20187.15%205.76%20193.51%204.40%20199.82%202.97%20C%20205.32%201.72%20210.86%200.47%20216.47%200.00%20C%20222.70%200.00%20228.98%200.00%20235.21%200.00%20C%20241.49%200.40%20247.73%201.33%20253.94%202.38%20C%20259.54%203.32%20265.15%204.33%20270.59%205.94%20C%20274.21%207.02%20277.44%209.15%20281.00%2010.40%20L%20281%20122.7%20C%20281.00%20125.20%20276.97%20125.67%20274.80%20126.90%20C%20272.09%20128.44%20269.13%20129.49%20266.40%20131.00%20C%20263.52%20132.59%20260.74%20134.37%20258.00%20136.20%20C%20254.50%20138.54%20251.10%20141.02%20247.70%20143.50%20C%20244.90%20145.55%20242.04%20147.54%20239.40%20149.80%20C%20237.16%20151.72%20235.20%20153.93%20233.10%20156.00%20L%200%20156%20Z%22%2F%3E%3C%2Fsvg%3E);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
   pointer-events: none;
 }
 
 .uvapop__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 119px;
+}
+
+.uvapop__logo-mark,
+.uvapop__logo-word {
   display: block;
-  width: 132px;
   height: auto;
+}
+
+.uvapop__logo-mark {
+  width: 78px;
+}
+
+.uvapop__logo-word {
+  width: 119px;
 }
 
 .uvapop__legal {
   width: 100%;
-  max-width: none;
+  max-width: 460px;
   margin: 0;
   padding: 0 6px;
   color: var(--uvapop-blue);
@@ -387,12 +409,12 @@
   .uvapop__dialog {
     width: min(420px, calc(100vw - 20px));
     padding: 12px 10px 10px;
-    overflow: auto;
+    overflow: hidden;
   }
 
   .uvapop__frame {
     min-height: 0;
-    padding: 8px 12px 112px;
+    padding: 8px 12px 118px;
     border-radius: 22px;
   }
 
@@ -445,13 +467,22 @@
   }
 
   .uvapop__brand {
-    width: 168px;
-    height: 96px;
-    padding: 0 14px 12px 0;
+    width: 207px;
+    height: 115px;
+    padding: 0 13px 33px 0;
   }
 
   .uvapop__logo {
-    width: 112px;
+    gap: 6px;
+    width: 88px;
+  }
+
+  .uvapop__logo-mark {
+    width: 57px;
+  }
+
+  .uvapop__logo-word {
+    width: 88px;
   }
 
   .uvapop__legal {
