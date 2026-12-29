@@ -3,7 +3,7 @@
   $campiPoloFeaturedImageDataDefault = get_template_directory_uri() . '/dist/images/header_logo.svg';
   $campiPoloName = $post->post_title;
   $campiPoloAddress = get_field('endereco');
-  $type = get_field('tipo');
+  $type = function_exists('uj_campi_polo_type_label') ? uj_campi_polo_type_label(get_the_ID()) : get_field('tipo');
   $campiPoloContactList = get_field('contato');
   $campiPoloLinkGoogleMaps = get_field('link_no_google_maps');
   $structureArchive = get_field('arquivo_de_estrutura');

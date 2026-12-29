@@ -3,7 +3,7 @@
     <p class="course-entry__title">Acessível na mensalidade e na forma de ingresso.</p>
 
     <div class="course-entry__items">
-      <div class="course-entry__item course-entry__item--simulation">
+      <div id="simuladorNoPos" class="course-entry__item course-entry__item--simulation">
         <p class="item__title">Simule e descubra seu desconto</p>
         <p class="item__text">Saiba que aqui tem descontos que podem fazer a diferença.</p>
 

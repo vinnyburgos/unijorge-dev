@@ -23,7 +23,7 @@
     <?php endif;?>
     <div class="course-entry__items">
       <?php if($firstColumn) :?>
-      <div class="course-entry__item course-entry__item--simulation">
+      <div id="simuladorNoPos" class="course-entry__item course-entry__item--simulation">
         <p class="item__title"><?php echo $firstColumn['titulo'];?></p>
         <p class="item__text"><?php echo $firstColumn['descricao'];?></p>
 
@@ -54,3 +54,22 @@
     </div>
   </div>
 </div>
+
+<!-- coontrole do botao do simulador vin  -->
+<script>
+  (function () {
+    var simNopos = document.getElementById('simuladorNoPos');
+    if (!simNopos) return;
+
+    var label = document.querySelector('.course-intro__label');
+    var labelText = label ? label.textContent.replace(/\s+/g, ' ').trim() : '';
+    var isPosGraduacao = labelText.indexOf('Pós-graduação') !== -1;
+
+    // Remove o "Simulador de Desconto" quando FOR Pós-graduação.
+    if (isPosGraduacao) {
+      simNopos.remove();
+    }
+  })();
+</script>
+<!-- coontrole do botao do simulador vin  -->
+
