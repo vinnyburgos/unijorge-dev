@@ -2025,6 +2025,10 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
 
                             <div class="menu__buttons">
                                 <!-- <a href="#inscricao" rel="modal:open" class="btn btn--newBlue desktop-only">Inscreva-se</a> -->
+                                <a href="<?php bloginfo('url'); ?>/centro-universitario-ia-unijorge/" class="btn btn--newBlue desktop-only">
+                                  <span>UNIVERSIDADE IA</span>
+                                </a><br>
+
                                 <a id="menuinsccontainer4" onclick="turnDropdownEditalOn4()" class="btn btn--newBlue desktop-only">INSCREVA-SE</a>
                                 <div id="menuinscdisplay4">
                                     <ul class="dropdown-edital-medicina">
@@ -2038,8 +2042,12 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
                                 </div>
                                 <a href="/simulador-de-desconto/" class="btn btn--blue">Simule seu desconto</a>
                                 <a href="#informacoes" rel="modal:open" class="btn btn--blue desktop-only">Solicite informações</a>
-
                             </div>
+                            <style>
+                              .menu__buttons a {
+                                font-size: 14px !important;
+                              }
+                            </style>
 
                             <div class="menu__doubt">
 
