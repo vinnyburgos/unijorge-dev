@@ -2118,6 +2118,13 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
                                             </a>
                                         <?php } ?>
 
+                                        <?php if ($activeList["aba_reingresso"] == 1) { ?>
+                                            <a href="/ingresso?wayForm=pos-graduacao" class="box box--diff" style="min-height: 90px !important">
+                                                <p class="box__title">Pós-graduação</p>
+                                                <p class="box__text">Inscrição Pós-Graduação.</p>
+                                            </a>
+                                        <?php } ?>
+
                                         <?php if ($activeList["aba_segunda_licenciatura"] == 1) { ?>
                                             <!--<a href="/ingresso?wayForm=segunda_licenciatura" class="box box--diff" style="min-height: 90px !important">
                                                 <p class="box__title">Segunda Licenciatura</p>
