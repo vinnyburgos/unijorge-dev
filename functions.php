@@ -103,53 +103,93 @@ function themeStyle(): void {
 add_action( 'wp_enqueue_scripts', 'themeStyle' );
 add_action('wp_ajax_nopriv_filter', 'master_filter_ajax');
 add_action('wp_ajax_filter', 'master_filter_ajax');
+
+/**
+ * Tipo cadastrado no ACF do campi-polo (Campus / Unidade).
+ */
+function uj_campi_polo_type_label($post_id): string
+{
+  $tipo = trim((string) get_field('tipo', $post_id));
+  if ($tipo === '') {
+    $tipo = trim((string) get_field('detalhe_campi_polo', $post_id));
+  }
+  return $tipo;
+}
+
+/**
+ * Campi vêm antes das unidades. Qualquer outro valor (ou vazio) fica no grupo das unidades.
+ */
+function uj_campi_polo_type_rank($post_id): int
+{
+  $normalized = strtolower(remove_accents(uj_campi_polo_type_label($post_id)));
+  if ($normalized === 'campi' || str_contains($normalized, 'campus')) {
+    return 0;
+  }
+  return 1;
+}
+
+function uj_campi_polo_title_sort_key($title): string
+{
+  return strtolower(remove_accents(html_entity_decode((string) $title, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+}
+
+/**
+ * Ordena: campi A–Z, depois unidades A–Z.
+ */
+function uj_sort_campi_polo_posts(array $posts): array
+{
+  usort($posts, static function ($a, $b) {
+    $rank = uj_campi_polo_type_rank($a->ID) <=> uj_campi_polo_type_rank($b->ID);
+    if ($rank !== 0) {
+      return $rank;
+    }
+    return strcasecmp(uj_campi_polo_title_sort_key($a->post_title), uj_campi_polo_title_sort_key($b->post_title));
+  });
+  return $posts;
+}
+
 function master_filter_ajax()
 {
   $postTypeRequest = $_POST['postType'];
   if ($postTypeRequest === 'campi-polos') {
     function filter_ajax_campi()
     {
-      $orderCampi = $_POST['orderBy'];
-      $cityName = $_POST['cityName'];
-      $loadMore = $_POST['loadMore'];
-      $numberPosts = $_POST['numberPosts'];
+      $cityName = isset($_POST['cityName']) ? trim((string) $_POST['cityName']) : '';
+      $loadMore = !empty($_POST['loadMore']);
+      $numberPosts = isset($_POST['numberPosts']) ? (int) $_POST['numberPosts'] : 5;
+      $perPage = 5;
+      $visibleCount = $loadMore ? max($perPage, $numberPosts + $perPage) : $perPage;
+
       $argsCampiPolo = array(
-        'post_type' => 'campi-polos',
-        'posts_per_page' => 5,
-        'public'   => true,
+        'post_type'      => 'campi-polos',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'no_found_rows'  => true,
       );
-      if ($orderCampi) {
-        $argsCampiPolo['orderby'] = 'title';
-        $argsCampiPolo['order'] = 'ASC';
-      }
-      if ($cityName) {
+      if ($cityName !== '') {
         $argsCampiPolo['s'] = esc_attr($cityName);
       }
-      $hasCampisToLoad = true;
-      if ($loadMore) {
-        $argsCampiPoloWithoutNumberPerPage = $argsCampiPolo;
-        $argsCampiPoloWithoutNumberPerPage['posts_per_page'] = -1;
-        $queryCampiPoloWithoutNumberPerPage = new WP_Query($argsCampiPoloWithoutNumberPerPage);
-        $loadMorePostsCount = $queryCampiPoloWithoutNumberPerPage->post_count - $argsCampiPolo['posts_per_page'];
-        $argsCampiPolo['posts_per_page'] = $numberPosts + 5;
-        if ($queryCampiPoloWithoutNumberPerPage->post_count <= $argsCampiPolo['posts_per_page']) {
-          $hasCampisToLoad = false;
-        }
-      }
+
       $queryCampiPolos = new WP_Query($argsCampiPolo);
-      $argsCampiPoloWithoutNumberPerPage = $argsCampiPolo;
-      $argsCampiPoloWithoutNumberPerPage['posts_per_page'] = -1;
-      $queryCampiPolosWithoutNumberPerPage = new WP_Query($argsCampiPoloWithoutNumberPerPage);
+      $orderedPosts = uj_sort_campi_polo_posts($queryCampiPolos->posts);
+      $totalFound = count($orderedPosts);
+      $postsToRender = array_slice($orderedPosts, 0, $visibleCount);
+      $hasCampisToLoad = $totalFound > $visibleCount;
+
       esc_html(get_template_part('template-part/pages/campi-polo/campi', 'campi-polo-result', array(
-        'numberCampisPolosFound' => $queryCampiPolosWithoutNumberPerPage->post_count,
+        'numberCampisPolosFound' => $totalFound,
       )));
-      while ($queryCampiPolos->have_posts()) : $queryCampiPolos->the_post();
+
+      global $post;
+      foreach ($postsToRender as $post) {
+        setup_postdata($post);
         get_template_part('template-part/pages/campi-polo/campi', 'campi-polo-card', null);
-      endwhile;
+      }
       wp_reset_postdata();
-      if ($queryCampiPolosWithoutNumberPerPage->post_count > 5 && $hasCampisToLoad) :
+
+      if ($totalFound > $perPage && $hasCampisToLoad) :
         esc_html(get_template_part('template-part/pages/campi-polo/campi', 'campi-polo-load-more', array(
-          'number-posts-render' => $argsCampiPolo['posts_per_page']
+          'number-posts-render' => $visibleCount
         )));
       endif;
     }
