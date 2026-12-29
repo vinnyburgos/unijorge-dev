@@ -92,7 +92,7 @@ function filterSudyAreaCategoryName($objectCategory) {
 
     <div data-tab-content="presencial-investimento">
       <?php include 'investment.php'; ?>
-      <?php include 'course-steps.php'; ?>
+      <!-- include 'course-steps.php'; -->
       <!-- include 'doubts.php'; -->
     </div>
 
