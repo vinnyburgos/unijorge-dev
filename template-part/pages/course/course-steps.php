@@ -25,7 +25,7 @@
 
     </div>
 
-    <form class="course-steps__form" method="POST" action="<?php echo $lyceymURL; ?>">
+    <form class="course-steps__form" method="POST" action="">
 
       <input type="hidden" name="et" value="5">
       <input type="hidden" name="codOferta" value="">
@@ -90,8 +90,6 @@
         Transferência Externa/Diplomados, nome  e curso. Inserindo no corpo do e-mail: tipo de Ingresso/ modalidade,
         instituição de origem e se possui algum financiamento ou bolsa estudantil (fies ou prouni).
       </p>
-
-      <a href="https://sis.lyceum.com.br/processo-seletivo/r/historico" class="step__button">Conclua sua matrícula</a>
 
       <p class="step__text">
         Se preferir, você também pode levar sua documentação até a Central de Admissão do campus e fazer sua matrícula

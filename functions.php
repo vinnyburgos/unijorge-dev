@@ -1334,4 +1334,14 @@ if ( is_readable( $uia_acf_loader ) ) {
   require_once $uia_acf_loader;
 }
 
+/**
+ * Página Financiamento
+ * Importa o repetidor de abas no ACF, migra o conteúdo atual
+ * e permite criar novas abas na mesma área payment-offers__box.
+ */
+$uj_fin_acf_loader = get_template_directory() . '/inc/financiamento-caixas-acf.php';
+if ( is_readable( $uj_fin_acf_loader ) ) {
+  require_once $uj_fin_acf_loader;
+}
+
 // RETIRAR DEPOIS

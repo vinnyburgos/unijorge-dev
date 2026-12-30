@@ -1,0 +1,105 @@
+.payment-offers .payment-offers__tabs {
+  flex-wrap: wrap;
+}
+
+.payment-offers .payment-offers__tab {
+  width: auto;
+  min-width: 160px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+.payment-offers__content--livre,
+.payment-offers__content--simples,
+.payment-offers__content--lista {
+  display: block;
+}
+
+.payment-offers__lista {
+  width: 100%;
+}
+
+.payment-offers__lista .payment-offers__subtitle {
+  margin-top: 24px;
+}
+
+.payment-offers__lista .payment-offers__list {
+  margin: 12px 0 24px 18px;
+}
+
+.payment-offers__destaque {
+  background: #fff6ea;
+  padding: 18px 20px;
+  margin: 24px 0;
+  color: #383838;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.payment-offers__destaque a {
+  color: #014c84;
+  font-weight: 700;
+}
+
+.payment-offers__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.payment-offers__acoes .payment-offers__button {
+  margin: 0;
+}
+
+.payment-offers__content--livre h1,
+.payment-offers__content--livre h2,
+.payment-offers__content--simples h1,
+.payment-offers__content--simples h2 {
+  color: #014c84;
+  margin: 0 0 15px;
+}
+
+.payment-offers__content--livre h1,
+.payment-offers__content--simples h1 {
+  font-size: 32px;
+  line-height: 36px;
+}
+
+.payment-offers__content--livre h2,
+.payment-offers__content--simples h2 {
+  font-size: 24px;
+  line-height: 28px;
+  margin-top: 28px;
+}
+
+.payment-offers__content--livre p,
+.payment-offers__content--livre li,
+.payment-offers__content--simples p,
+.payment-offers__content--simples li {
+  font-size: 16px;
+  line-height: 22px;
+  color: #383838;
+}
+
+.payment-offers__content--livre ul,
+.payment-offers__content--simples ul {
+  margin: 0 0 20px 18px;
+}
+
+.payment-offers__content--livre a,
+.payment-offers__content--simples a {
+  color: #014c84;
+}
+
+.payment-offers__livre {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .payment-offers .payment-offers__tab {
+    min-width: 140px;
+    padding: 0 14px;
+    white-space: normal;
+  }
+}

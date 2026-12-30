@@ -1,0 +1,799 @@
+{
+    "key": "group_financiamento_caixas",
+    "title": "Financiamento – Abas da página",
+    "fields": [
+        {
+            "key": "field_fin_caixas_help",
+            "label": "Como usar",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Este grupo fica gravado no plugin ACF e pode ser editado em ACF > Grupos de campos. Você pode alterar rótulos, instruções, opções e a estrutura dos campos. Os textos, imagens, links e abas da página são editados em Páginas > Financiamento. Cada item do repetidor Abas vira uma aba na mesma área da página. Use Adicionar aba para criar novas abas. Os campos antigos foram mantidos só como backup.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_fin_abas",
+            "label": "Abas",
+            "name": "abas_financiamento",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "A ordem das abas é a ordem em que elas aparecem na página. Clique em Adicionar aba para criar outra.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_fin_aba_titulo",
+            "button_label": "Adicionar aba",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_fin_aba_titulo",
+                    "label": "Título da aba",
+                    "name": "titulo_aba",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Texto que aparece na aba, por exemplo FIES.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_fin_aba_id",
+                    "label": "Identificador da aba",
+                    "name": "identificador",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Opcional. Use letras minúsculas, sem espaço. Se ficar vazio, o título vira o identificador.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "fies",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_fin_aba_modelo",
+                    "label": "Modelo de conteúdo",
+                    "name": "modelo",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Completo: layout FIES. Simples: texto e botão. Livre: editor. Lista: texto, vantagens, faixa de contato e botões.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "completo": "Completo (layout FIES)",
+                        "simples": "Simples (texto + botão)",
+                        "livre": "Livre (editor)",
+                        "lista": "Lista (vantagens, destaque e botões)"
+                    },
+                    "default_value": "completo",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_fin_aba_primeiro",
+                    "label": "Primeiro texto",
+                    "name": "primeiro_texto",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "default_value": ""
+                },
+                {
+                    "key": "field_fin_aba_doc_titulo",
+                    "label": "Título do bloco de documentos",
+                    "name": "documentos_titulo",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_fin_aba_doc_texto",
+                    "label": "Texto do bloco de documentos",
+                    "name": "documentos_texto",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "default_value": ""
+                },
+                {
+                    "key": "field_fin_aba_imagem",
+                    "label": "Imagem da tabela",
+                    "name": "imagem_tabela",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": ""
+                },
+                {
+                    "key": "field_fin_aba_infos",
+                    "label": "Sanfona de informações",
+                    "name": "informacoes",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "field_fin_info_titulo",
+                    "button_label": "Adicionar item",
+                    "rows_per_page": 20,
+                    "sub_fields": [
+                        {
+                            "key": "field_fin_info_titulo",
+                            "label": "Título",
+                            "name": "titulo",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_fin_info_conteudo",
+                            "label": "Conteúdo",
+                            "name": "conteudo",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "tabs": "all",
+                            "toolbar": "full",
+                            "media_upload": 1,
+                            "delay": 0,
+                            "default_value": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_fin_aba_btn_texto",
+                    "label": "Texto do botão",
+                    "name": "botao_texto",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_fin_aba_btn_link",
+                    "label": "Link do botão",
+                    "name": "botao_link",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_fin_aba_btn_blank",
+                    "label": "Abrir botão em nova aba",
+                    "name": "botao_nova_aba",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 1,
+                    "ui": 1,
+                    "ui_on_text": "",
+                    "ui_off_text": ""
+                },
+                {
+                    "key": "field_fin_aba_central_titulo",
+                    "label": "Título complementar",
+                    "name": "central_titulo",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_fin_aba_central_conteudo",
+                    "label": "Texto complementar",
+                    "name": "central_conteudo",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "default_value": ""
+                },
+                {
+                    "key": "field_fin_aba_central_btn_texto",
+                    "label": "Texto do link complementar",
+                    "name": "central_botao_texto",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_fin_aba_central_btn_link",
+                    "label": "URL do link complementar",
+                    "name": "central_botao_link",
+                    "aria-label": "",
+                    "type": "url",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "completo"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": ""
+                },
+                {
+                    "key": "field_fin_aba_intro",
+                    "label": "Texto de abertura",
+                    "name": "texto_intro",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "lista"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "default_value": ""
+                },
+                {
+                    "key": "field_fin_aba_titulo_lista",
+                    "label": "Título da lista",
+                    "name": "titulo_lista",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "lista"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": ""
+                },
+                {
+                    "key": "field_fin_aba_itens",
+                    "label": "Itens da lista",
+                    "name": "itens_lista",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "lista"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "table",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Adicionar item",
+                    "rows_per_page": 20,
+                    "sub_fields": [
+                        {
+                            "key": "field_fin_item_texto",
+                            "label": "Texto",
+                            "name": "texto",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_fin_aba_destaque",
+                    "label": "Faixa de destaque",
+                    "name": "texto_destaque",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "lista"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "default_value": ""
+                },
+                {
+                    "key": "field_fin_aba_rodape",
+                    "label": "Texto final",
+                    "name": "texto_rodape",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "lista"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_fin_aba_botoes",
+                    "label": "Botões",
+                    "name": "botoes",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "lista"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "table",
+                    "pagination": 0,
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Adicionar botão",
+                    "rows_per_page": 20,
+                    "sub_fields": [
+                        {
+                            "key": "field_fin_botao_texto",
+                            "label": "Texto",
+                            "name": "texto",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "maxlength": ""
+                        },
+                        {
+                            "key": "field_fin_botao_link",
+                            "label": "Link",
+                            "name": "link",
+                            "aria-label": "",
+                            "type": "url",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "placeholder": ""
+                        },
+                        {
+                            "key": "field_fin_botao_blank",
+                            "label": "Nova aba",
+                            "name": "nova_aba",
+                            "aria-label": "",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "message": "",
+                            "default_value": 1,
+                            "ui": 1,
+                            "ui_on_text": "",
+                            "ui_off_text": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_fin_aba_texto_simples",
+                    "label": "Texto",
+                    "name": "texto_simples",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "simples"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "default_value": ""
+                },
+                {
+                    "key": "field_fin_aba_livre",
+                    "label": "Conteúdo livre",
+                    "name": "livre_conteudo",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "Monte títulos, parágrafos, listas e links. A caixa usa as mesmas cores da área atual.",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_fin_aba_modelo",
+                                "operator": "==",
+                                "value": "livre"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "tabs": "all",
+                    "toolbar": "full",
+                    "media_upload": 1,
+                    "delay": 0,
+                    "default_value": ""
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-financiamento.php"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Grupo editável no plugin ACF. Controla as abas da página Financiamento.",
+    "show_in_rest": 0,
+    "modified": 1767085200
+}
