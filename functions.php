@@ -1344,4 +1344,14 @@ if ( is_readable( $uj_fin_acf_loader ) ) {
   require_once $uj_fin_acf_loader;
 }
 
+/**
+ * Página Graduação
+ * Importa o grupo de campos do wwwdev para o plugin ACF,
+ * para o grupo aparecer em ACF > Grupos de campos e poder ser editado.
+ */
+$uj_grad_acf_loader = get_template_directory() . '/inc/graduacao-acf.php';
+if ( is_readable( $uj_grad_acf_loader ) ) {
+  require_once $uj_grad_acf_loader;
+}
+
 // RETIRAR DEPOIS
