@@ -14,8 +14,9 @@ header("Access-Control-Allow-Origin: https://web.unijorge.edu.br");
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://use.typekit.net/wbz3xtw.css">
     <link rel="stylesheet" href="https://wwwdev.unijorge.edu.br/wp-content/themes/unijorge/dist/fonts/fonts.css">
-    <link rel="stylesheet" href="https://wwwdev.unijorge.edu.br/wp-content/uploads/stylewww.css">
-    <script src="https://wwwdev.unijorge.edu.br/wp-content/uploads/stylewww.js"></script>
+    <link rel="stylesheet" href="./stylewww.css">
+    <script src="./stylewww.js" defer></script>
+
     <!-- <meta name="adopt-website-id" content="a256c8fa-5498-4e80-8d7a-f502272f510f" /> LGPD -->
     <title>UNIJORGE</title>
 

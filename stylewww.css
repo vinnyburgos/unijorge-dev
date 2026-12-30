@@ -1,0 +1,221 @@
+html, body {
+    overflow-x: hidden;
+}
+
+@media(min-width:1000px) {
+    .admission__area {
+        margin-left: 50px;
+    }
+}
+
+.header__menu .menu__boxes .boxes__item--small .boxes__flex .box .box__title {
+    font-size: 19px !important;
+    font-weight: 400 !important;
+}
+.header__menu .menu__boxes .box__title {
+    font-size: 24px !important;
+    margin-right: 0 !important;
+    font-weight: 600 !important;
+    margin-left: 7px !important;
+    width: 100% !important;
+}
+
+/* control inscricoes abertas dentro de curso */
+.course-intro__status.course-intro__status--open {
+    display: none;
+}
+.course-intro__status.course-intro__status--open:nth-child(1) {
+    display: block;
+}
+/* control inscricoes abertas dentro de curso */
+
+/* esconder workalove */
+.centro_carreiras_3 {
+    display: none !important;
+}
+/* esconder workalove */
+.form__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.sliders .swiper-pagination2 {
+    bottom: -5px !important;
+}
+.partners__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.payment-offers__partners.payment-offers__partners .partners__title.partners__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.news-cta__item .item__text {
+    font-family: 'bebas-neue-pro' !important;
+}
+.campi__item .item__name__name {
+    font-family: 'bebas-neue-pro' !important;
+}
+.admission-forms__item .item__title {
+    font-size: 23px !important;
+}
+.discount-cta__box {
+    font-size: 30px !important;
+}
+.uj-ingresso .admission__subtab, .uj-ingresso .form__title, .uj-ingresso .accordion__title, .uj-ingresso .admission__title {
+    font-size: 24px !important;
+}
+.graduation__introduction__resumo .column h4 {
+    font-family: 'bebas-neue-pro' !important;
+}
+.graduation__tab__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.template-wisiwig h3 {
+    font-size: 40px !important;
+}
+.centro_carreiras_2_title, .centro_carreiras_5_title {
+    font-size: 40pt !important;
+}
+.centro_carreiras_6_title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.more-cta .more-cta__box {
+    align-items: center;
+    font-size: 17px !important;
+}
+.item__header.item__header {
+    font-family: 'bebas-neue-pro' !important;
+}
+.doubt__links a {
+    font-family: 'bebas-neue-pro' !important;
+}
+.doubt__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.item__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.course-entry__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.modern__title {
+    font-family: 'bebas-neue-pro' !important;
+    font-size: 40px;
+}
+/* .course-methodology__title {
+    font-family: 'bebas-neue-pro' !important;
+    font-size: 40px;
+} */
+.course-plans__period .period__number, .course-plans__period .period__title:before {
+    font-size: 23px !important;
+}
+.course-coordinators__item .item__title{
+    font-family: 'bebas-neue-pro' !important;
+}
+.course-about--text-only .course-about__title {
+    font-family: 'bebas-neue-pro' !important;
+}
+.campus .tabs-video .tab label {
+    font-family: 'bebas-neue-pro' !important;
+}
+
+.tabs-video.tabs-video .campus__link.campus__link {
+    font-family: 'bebas-neue-pro' !important;
+    font-size: 24px !important;
+}
+.cta-tests__boxes > .cta-tests__box > .box__title {
+    line-height: 44px !important;
+    position: relative;
+    font-size: 45px !important;
+    font-family: bebas-neue-pro !important;
+    font-weight: 600 !important;
+}
+.menu__list, .menu__list * {
+  font-weight: 400 !important;
+}
+.header__menu, .header__menu * {
+    font-weight: 400 !important;
+}
+.header__menu .menu__boxes .boxes__item--small .box__title {
+    font-weight: 400 !important;
+}
+.header__menu .menu__boxes .box--diff .box__title {
+    margin-left: 0px !important;
+    font-size: 21px !important;
+}
+.header__menu .menu__boxes .box--diff.box--diff .box__title.box__title {
+    margin-left: 0px !important;
+    font-size: 21px !important;
+}
+.header__menu .menu__boxes .box__title {
+    font-weight: 400 !important;
+}
+
+.header__menu .menu__boxes.menu__boxes .box__text.box__text {
+    font-size: 14px !important;
+    left: -20px !important;
+    top: 3px;
+}
+.campus .tabs-video .tab label, .campus.campus .tabs-video.tabs-video .tab.tab label {
+    font-family: bebas-neue-pro !important;
+    font-size: 28px !important;
+}
+.course-coordinators__item .item__info {
+    margin: 10px 0 0 !important;
+}
+.differentials-list__item::before {
+    font-size: 29px !important;
+}
+
+
+.sliders.sliders .btn--newBlue:after, .sliders .btn--white-2:after, .sliders__slide__content .btn:after {
+    top: 10% !important;
+}
+.sliders.sliders .swiper-pagination2 {
+    bottom: -5px !important;
+}
+
+.doubt__links a {
+    font-family: bebas-neue-pro !important;
+}
+
+.about-accordion__item .item__header {
+    padding: 14px 45px 0px 25px !important;
+}
+.centro_carreiras_2_card_subtitle {
+    font-size: 20px !important;
+}
+.template__body.template-wisiwig h3 {
+    font-size: 50px !important;
+    font-weight: 600 !important;
+}
+.template__flex.template__flex--magazine picture {
+    max-width: 38% !important;
+}
+.graduation__tab__title {
+    font-family: bebas-neue-pro !important;
+}
+.payment-titulo1 {
+    font-weight: 600 !important;
+}
+.payment-offers__body h1 {
+    font-weight: 600 !important;
+}
+
+.template-wisiwig p {
+    position: relative;
+    left: -40px;
+}
+
+.pos-graduation-intro2 h4 {
+    margin-left: 0 !important;
+}
+.cta-tests__box:nth-child(2) {
+    display: none !important;
+}
+
+/* https://www.unijorge.edu.br/porque-a-uj */
+/* mexi na fonte do texto  */
+.university__text.university__text {
+    margin: 0 0 .9em !important;
+    line-height: 1.2 !important;
+    font-size: 16px !important;
+}
+/* https://www.unijorge.edu.br/porque-a-uj */
